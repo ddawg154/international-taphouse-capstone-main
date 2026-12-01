@@ -1,0 +1,4136 @@
+{
+ "source": "itap-drink-database.xlsx (Drinks sheet)",
+ "styles": [
+  {
+   "name": "Amber Lager",
+   "description": "American-Style Amber Lager · medium body · balanced"
+  },
+  {
+   "name": "Amber/Red Ale",
+   "description": "American-Style Amber/Red Ale · medium body · malty, hoppy"
+  },
+  {
+   "name": "American Adjunct Lager",
+   "description": "American-Style Lager · light body · crisp"
+  },
+  {
+   "name": "American Blonde Ale",
+   "description": "Golden or Blonde Ale · light body · balanced"
+  },
+  {
+   "name": "American Brown Ale",
+   "description": "American-Style Brown Ale · medium body · malty, hoppy"
+  },
+  {
+   "name": "American Light Lager",
+   "description": "American-Style Light Lager · light body · crisp"
+  },
+  {
+   "name": "American Pale Ale",
+   "description": "American-Style Pale Ale · medium body · hoppy"
+  },
+  {
+   "name": "American Porter",
+   "description": "Robust Porter · medium body · malty, roasty"
+  },
+  {
+   "name": "American Strong Ale",
+   "description": "Strong Ale · full body · malty, sweet"
+  },
+  {
+   "name": "American Wheat Ale",
+   "description": "American-Style Wheat Beer · light body · balanced"
+  },
+  {
+   "name": "American Wild Ale",
+   "description": "American-Style Sour Ale · light body · sour, fruity"
+  },
+  {
+   "name": "Belgian Blonde Ale",
+   "description": "Belgian-Style Blonde Ale · medium body · fruity"
+  },
+  {
+   "name": "Belgian Pale Ale",
+   "description": "Belgian-Style Speciale Belge · medium body · balanced"
+  },
+  {
+   "name": "Belgian Strong Dark Ale",
+   "description": "Belgian-Style Strong Dark Ale · full body · malty, fruity, sweet, spicy"
+  },
+  {
+   "name": "Belgian Strong Pale Ale",
+   "description": "Belgian-Style Strong Blonde Ale · medium body · fruity, spicy"
+  },
+  {
+   "name": "Black IPA",
+   "description": "American-Style Black Ale · medium body · hoppy, bitter, roasty"
+  },
+  {
+   "name": "Blonde Ale",
+   "description": "Golden or Blonde Ale · light body · balanced"
+  },
+  {
+   "name": "British Brown Ale",
+   "description": "English-Style Brown Ale · medium body · malty, smooth"
+  },
+  {
+   "name": "British IPA",
+   "description": "British-Style India Pale Ale · medium body · hoppy, bitter"
+  },
+  {
+   "name": "Cider",
+   "description": "light body · fruity, sweet"
+  },
+  {
+   "name": "Cream Ale",
+   "description": "American-Style Cream Ale · light body · balanced"
+  },
+  {
+   "name": "Czech Pilsner",
+   "description": "Czech-Style Pale Lager · medium body · hoppy"
+  },
+  {
+   "name": "Dark Lager",
+   "description": "American-Style Dark Lager · medium body · smooth"
+  },
+  {
+   "name": "Doppelbock",
+   "description": "German-Style Doppelbock · full body · malty, sweet, smooth"
+  },
+  {
+   "name": "Double IPA",
+   "description": "American-Style Imperial or Double India Pale Ale · full body · hoppy, bitter"
+  },
+  {
+   "name": "Dry Cider",
+   "description": "light body · fruity, crisp"
+  },
+  {
+   "name": "Dubbel",
+   "description": "Belgian-Style Dubbel · medium body · malty, sweet, fruity"
+  },
+  {
+   "name": "Dunkelweizen",
+   "description": "South German-Style Dunkel Weizen · medium body · malty, fruity, spicy, smooth"
+  },
+  {
+   "name": "English Pale Ale",
+   "description": "Classic English-Style Pale Ale · medium body · balanced"
+  },
+  {
+   "name": "English Porter",
+   "description": "Brown Porter · medium body · malty, roasty, smooth"
+  },
+  {
+   "name": "English Stout",
+   "description": "Export-Style Stout · full body · roasty, malty, bitter"
+  },
+  {
+   "name": "Euro Pale Lager",
+   "description": "International-Style Pilsener · light body · balanced"
+  },
+  {
+   "name": "Flanders Red Ale",
+   "description": "Belgian-Style Flanders Oud Bruin or Oud Red Ale · medium body · sour, fruity"
+  },
+  {
+   "name": "Fruit Beer",
+   "description": "American-Style Fruit Beer · light body · fruity"
+  },
+  {
+   "name": "Fruit/Vegetable Beer",
+   "description": "American-Style Fruit Beer · light body · fruity"
+  },
+  {
+   "name": "Fruited Lambic",
+   "description": "Belgian-Style Fruit Lambic · light body · fruity, sour, sweet"
+  },
+  {
+   "name": "Fruited Sour Ale",
+   "description": "American-Style Fruited Sour Ale · light body · fruity, sour"
+  },
+  {
+   "name": "Fruited Wheat Ale",
+   "description": "Fruit Wheat Beer · light body · fruity"
+  },
+  {
+   "name": "German Pilsner",
+   "description": "German-Style Pilsener · light body · hoppy, crisp"
+  },
+  {
+   "name": "Gose",
+   "description": "Contemporary-Style Gose · light body · crisp, sour"
+  },
+  {
+   "name": "Hazy IPA",
+   "description": "Juicy or Hazy India Pale Ale · medium body · hoppy, fruity"
+  },
+  {
+   "name": "Hefeweizen",
+   "description": "South German-Style Hefeweizen · medium body · fruity, spicy"
+  },
+  {
+   "name": "IPA",
+   "description": "American-Style India Pale Ale · medium body · hoppy, bitter"
+  },
+  {
+   "name": "Imperial Stout",
+   "description": "American-Style Imperial Stout · full body · roasty, bitter, malty, sweet"
+  },
+  {
+   "name": "Irish Stout",
+   "description": "Classic Irish-Style Dry Stout · medium body · roasty"
+  },
+  {
+   "name": "Kolsch",
+   "description": "German-Style Koelsch · light body · crisp"
+  },
+  {
+   "name": "Kristalweizen",
+   "description": "South German-Style Kristal Weizen · medium body · fruity, spicy"
+  },
+  {
+   "name": "Lager",
+   "description": "Contemporary American-Style Lager · light body · crisp"
+  },
+  {
+   "name": "Maibock",
+   "description": "German-Style Heller Bock/Maibock · medium body · malty"
+  },
+  {
+   "name": "Marzen",
+   "description": "German-Style Maerzen · medium body · malty"
+  },
+  {
+   "name": "Milk Stout",
+   "description": "Sweet Stout or Cream Stout · full body · sweet, malty, roasty, smooth"
+  },
+  {
+   "name": "Munich Dunkel Lager",
+   "description": "Munich-Style Dunkel · medium body · malty, smooth"
+  },
+  {
+   "name": "Munich Helles Lager",
+   "description": "Munich-Style Helles · light body · malty"
+  },
+  {
+   "name": "Oatmeal Stout",
+   "description": "Oatmeal Stout · full body · roasty, malty, sweet, smooth"
+  },
+  {
+   "name": "Porter",
+   "description": "Robust Porter · medium body · malty, roasty"
+  },
+  {
+   "name": "Pumpkin Ale",
+   "description": "Pumpkin/Squash Beer · medium body · spicy, malty, sweet"
+  },
+  {
+   "name": "Radler",
+   "description": "light body · fruity, crisp, sweet"
+  },
+  {
+   "name": "Saison",
+   "description": "Saison · light body · spicy, crisp, fruity"
+  },
+  {
+   "name": "Scotch Ale",
+   "description": "Scotch Ale or Wee Heavy · full body · malty, sweet, smooth"
+  },
+  {
+   "name": "Scottish Export Ale",
+   "description": "Scottish-Style Export Ale · medium body · malty, smooth"
+  },
+  {
+   "name": "Seltzer",
+   "description": "light body · crisp, fruity"
+  },
+  {
+   "name": "Semi-Sweet Cider",
+   "description": "light body · fruity, sweet"
+  },
+  {
+   "name": "Session IPA",
+   "description": "Session India Pale Ale · light body · hoppy, crisp"
+  },
+  {
+   "name": "Sparkling Water",
+   "description": "light body · crisp"
+  },
+  {
+   "name": "Stout",
+   "description": "American-Style Stout · full body · roasty, malty, bitter"
+  },
+  {
+   "name": "Strong Pale Ale",
+   "description": "American-Style Strong Pale Ale · medium body · hoppy, bitter"
+  },
+  {
+   "name": "Tripel",
+   "description": "Belgian-Style Tripel · medium body · fruity, spicy, sweet"
+  },
+  {
+   "name": "Vienna Lager",
+   "description": "Vienna-Style Lager · medium body · malty"
+  },
+  {
+   "name": "Weizenbock",
+   "description": "South German-Style Weizenbock · full body · malty, fruity, sweet, spicy"
+  },
+  {
+   "name": "Wheat Ale",
+   "description": "American-Style Wheat Beer · light body · balanced"
+  },
+  {
+   "name": "Wild/Sour",
+   "description": "American-Style Sour Ale · light body · sour, fruity"
+  },
+  {
+   "name": "Witbier",
+   "description": "Belgian-Style Witbier · light body · spicy, fruity"
+  }
+ ],
+ "breweries": [
+  {
+   "name": "2nd Shift Brewing",
+   "country_code": "US",
+   "city": "Missouri"
+  },
+  {
+   "name": "4 Hands Brewing Co.",
+   "country_code": "US",
+   "city": "Missouri"
+  },
+  {
+   "name": "Abita Brewing Co.",
+   "country_code": "US",
+   "city": "Louisiana"
+  },
+  {
+   "name": "Amstel",
+   "country_code": "NL",
+   "city": null
+  },
+  {
+   "name": "Angry Orchard",
+   "country_code": "US",
+   "city": "Ohio"
+  },
+  {
+   "name": "Anheuser-Busch",
+   "country_code": "US",
+   "city": "Missouri"
+  },
+  {
+   "name": "Asahi Breweries",
+   "country_code": "JP",
+   "city": null
+  },
+  {
+   "name": "Athletic Brewing Co.",
+   "country_code": "US",
+   "city": "Connecticut"
+  },
+  {
+   "name": "Austin Eastciders",
+   "country_code": "US",
+   "city": "Texas"
+  },
+  {
+   "name": "Avery Brewing Co.",
+   "country_code": "US",
+   "city": "Colorado"
+  },
+  {
+   "name": "Bayerische Staatsbrauerei Weihenstephan",
+   "country_code": "DE",
+   "city": null
+  },
+  {
+   "name": "Belhaven Brewery",
+   "country_code": "GB",
+   "city": null
+  },
+  {
+   "name": "Bell's Brewery",
+   "country_code": "US",
+   "city": "Michigan"
+  },
+  {
+   "name": "Bieres de Chimay",
+   "country_code": "BE",
+   "city": null
+  },
+  {
+   "name": "Birra Moretti",
+   "country_code": "IT",
+   "city": null
+  },
+  {
+   "name": "Birra Peroni",
+   "country_code": "IT",
+   "city": null
+  },
+  {
+   "name": "Birrificio Menabrea",
+   "country_code": "IT",
+   "city": null
+  },
+  {
+   "name": "Bitburger Brauerei",
+   "country_code": "DE",
+   "city": null
+  },
+  {
+   "name": "Bluewood Brewing",
+   "country_code": "US",
+   "city": "Missouri"
+  },
+  {
+   "name": "Boone County",
+   "country_code": "US",
+   "city": "Missouri"
+  },
+  {
+   "name": "Boston Beer Co.",
+   "country_code": "US",
+   "city": "Massachusetts"
+  },
+  {
+   "name": "Boulevard Brewing Co.",
+   "country_code": "US",
+   "city": "Missouri"
+  },
+  {
+   "name": "Brasserie Dupont",
+   "country_code": "BE",
+   "city": null
+  },
+  {
+   "name": "Brasserie d'Achouffe",
+   "country_code": "BE",
+   "city": null
+  },
+  {
+   "name": "Brasserie d'Orval",
+   "country_code": "BE",
+   "city": null
+  },
+  {
+   "name": "Brasserie de Rochefort",
+   "country_code": "BE",
+   "city": null
+  },
+  {
+   "name": "Brauerei Aying",
+   "country_code": "DE",
+   "city": null
+  },
+  {
+   "name": "Brauerei Beck",
+   "country_code": "DE",
+   "city": null
+  },
+  {
+   "name": "Brauerei Goller",
+   "country_code": "DE",
+   "city": null
+  },
+  {
+   "name": "Brauerei Heinrich Reissdorf",
+   "country_code": "DE",
+   "city": null
+  },
+  {
+   "name": "Breckenridge Brewery",
+   "country_code": "US",
+   "city": "Colorado"
+  },
+  {
+   "name": "Brick River Cider Co.",
+   "country_code": "US",
+   "city": "Missouri"
+  },
+  {
+   "name": "Brooklyn Brewery",
+   "country_code": "US",
+   "city": "New York"
+  },
+  {
+   "name": "Brouwerij Bosteels",
+   "country_code": "BE",
+   "city": null
+  },
+  {
+   "name": "Brouwerij Hoegaarden",
+   "country_code": "BE",
+   "city": null
+  },
+  {
+   "name": "Brouwerij Huyghe",
+   "country_code": "BE",
+   "city": null
+  },
+  {
+   "name": "Brouwerij Lindemans",
+   "country_code": "BE",
+   "city": null
+  },
+  {
+   "name": "Brouwerij Van Steenberge",
+   "country_code": "BE",
+   "city": null
+  },
+  {
+   "name": "Brouwerij Verhaeghe",
+   "country_code": "BE",
+   "city": null
+  },
+  {
+   "name": "Brouwerij der Trappisten van Westmalle",
+   "country_code": "BE",
+   "city": null
+  },
+  {
+   "name": "Budejovicky Budvar",
+   "country_code": "CZ",
+   "city": null
+  },
+  {
+   "name": "Carlsberg",
+   "country_code": "DK",
+   "city": null
+  },
+  {
+   "name": "Cerveceria Cuauhtemoc Moctezuma",
+   "country_code": "MX",
+   "city": null
+  },
+  {
+   "name": "Cigar City Brewing",
+   "country_code": "US",
+   "city": "Florida"
+  },
+  {
+   "name": "Colner Hofbrau Fruh",
+   "country_code": "DE",
+   "city": null
+  },
+  {
+   "name": "Compania Cervecera de Nicaragua",
+   "country_code": "NI",
+   "city": null
+  },
+  {
+   "name": "Coors Brewing Co.",
+   "country_code": "US",
+   "city": "Colorado"
+  },
+  {
+   "name": "Crooked Stave Artisan Beer Project",
+   "country_code": "US",
+   "city": "Colorado"
+  },
+  {
+   "name": "D.G. Yuengling & Son",
+   "country_code": "US",
+   "city": "Pennsylvania"
+  },
+  {
+   "name": "Damm",
+   "country_code": "ES",
+   "city": null
+  },
+  {
+   "name": "Deschutes Brewery",
+   "country_code": "US",
+   "city": "Oregon"
+  },
+  {
+   "name": "Desnoes & Geddes",
+   "country_code": "JM",
+   "city": null
+  },
+  {
+   "name": "Destihl Brewery",
+   "country_code": "US",
+   "city": "Illinois"
+  },
+  {
+   "name": "Dogfish Head Craft Brewery",
+   "country_code": "US",
+   "city": "Delaware"
+  },
+  {
+   "name": "Duvel Moortgat",
+   "country_code": "BE",
+   "city": null
+  },
+  {
+   "name": "Elysian Brewing Co.",
+   "country_code": "US",
+   "city": "Washington"
+  },
+  {
+   "name": "Fat Orange Cat Brew Co.",
+   "country_code": "US",
+   "city": "Missouri"
+  },
+  {
+   "name": "Firestone Walker Brewing Co.",
+   "country_code": "US",
+   "city": "California"
+  },
+  {
+   "name": "Foster's",
+   "country_code": "AU",
+   "city": null
+  },
+  {
+   "name": "Goose Island Beer Co.",
+   "country_code": "US",
+   "city": "Illinois"
+  },
+  {
+   "name": "Great Divide Brewing Co.",
+   "country_code": "US",
+   "city": "Colorado"
+  },
+  {
+   "name": "Greene King",
+   "country_code": "GB",
+   "city": null
+  },
+  {
+   "name": "Grolsch",
+   "country_code": "NL",
+   "city": null
+  },
+  {
+   "name": "Grupo Modelo",
+   "country_code": "MX",
+   "city": null
+  },
+  {
+   "name": "Guinness",
+   "country_code": "IE",
+   "city": null
+  },
+  {
+   "name": "Habesha Breweries",
+   "country_code": "ET",
+   "city": null
+  },
+  {
+   "name": "Hacker-Pschorr",
+   "country_code": "DE",
+   "city": null
+  },
+  {
+   "name": "Harp",
+   "country_code": "IE",
+   "city": null
+  },
+  {
+   "name": "Heineken",
+   "country_code": "NL",
+   "city": null
+  },
+  {
+   "name": "Hofbrau Munchen",
+   "country_code": "DE",
+   "city": null
+  },
+  {
+   "name": "KC Bier Co.",
+   "country_code": "US",
+   "city": "Missouri"
+  },
+  {
+   "name": "Kona Brewing Co.",
+   "country_code": "US",
+   "city": "Hawaii"
+  },
+  {
+   "name": "Kronenbourg",
+   "country_code": "FR",
+   "city": null
+  },
+  {
+   "name": "Labatt",
+   "country_code": "CA",
+   "city": null
+  },
+  {
+   "name": "Lagunitas Brewing Co.",
+   "country_code": "US",
+   "city": "California"
+  },
+  {
+   "name": "Last Flight",
+   "country_code": "US",
+   "city": null
+  },
+  {
+   "name": "Leffe",
+   "country_code": "BE",
+   "city": null
+  },
+  {
+   "name": "Left Hand Brewing Co.",
+   "country_code": "US",
+   "city": "Colorado"
+  },
+  {
+   "name": "Leinenkugel's",
+   "country_code": "US",
+   "city": "Wisconsin"
+  },
+  {
+   "name": "Logboat Brewing Co.",
+   "country_code": "US",
+   "city": "Missouri"
+  },
+  {
+   "name": "Magners",
+   "country_code": "IE",
+   "city": null
+  },
+  {
+   "name": "Maplewood Brewery",
+   "country_code": "US",
+   "city": "Illinois"
+  },
+  {
+   "name": "Moosehead Breweries",
+   "country_code": "CA",
+   "city": null
+  },
+  {
+   "name": "Mother's Brewing Co.",
+   "country_code": "US",
+   "city": "Missouri"
+  },
+  {
+   "name": "Murphy's Brewery",
+   "country_code": "IE",
+   "city": null
+  },
+  {
+   "name": "Mythos Brewery",
+   "country_code": "GR",
+   "city": null
+  },
+  {
+   "name": "New Belgium Brewing",
+   "country_code": "US",
+   "city": "Colorado"
+  },
+  {
+   "name": "New Holland Brewing",
+   "country_code": "US",
+   "city": "Michigan"
+  },
+  {
+   "name": "Newcastle",
+   "country_code": "GB",
+   "city": null
+  },
+  {
+   "name": "North Coast Brewing Co.",
+   "country_code": "US",
+   "city": "California"
+  },
+  {
+   "name": "Odell Brewing Co.",
+   "country_code": "US",
+   "city": "Colorado"
+  },
+  {
+   "name": "Off Color Brewing",
+   "country_code": "US",
+   "city": "Illinois"
+  },
+  {
+   "name": "Old Bakery Beer Co.",
+   "country_code": "US",
+   "city": "Illinois"
+  },
+  {
+   "name": "Orkney Brewery",
+   "country_code": "GB",
+   "city": null
+  },
+  {
+   "name": "Oskar Blues Brewery",
+   "country_code": "US",
+   "city": "Colorado"
+  },
+  {
+   "name": "Pabst Brewing Co.",
+   "country_code": "US",
+   "city": "Wisconsin"
+  },
+  {
+   "name": "Paulaner Brauerei",
+   "country_code": "DE",
+   "city": null
+  },
+  {
+   "name": "Perennial Artisan Ales",
+   "country_code": "US",
+   "city": "Missouri"
+  },
+  {
+   "name": "Pivovar Rebel",
+   "country_code": "CZ",
+   "city": null
+  },
+  {
+   "name": "Plzensky Prazdroj",
+   "country_code": "CZ",
+   "city": null
+  },
+  {
+   "name": "Praga",
+   "country_code": "CZ",
+   "city": null
+  },
+  {
+   "name": "Prairie Artisan Ales",
+   "country_code": "US",
+   "city": "Oklahoma"
+  },
+  {
+   "name": "Robinsons Brewery",
+   "country_code": "GB",
+   "city": null
+  },
+  {
+   "name": "Rogue Ales",
+   "country_code": "US",
+   "city": "Oregon"
+  },
+  {
+   "name": "Samuel Smith Old Brewery",
+   "country_code": "GB",
+   "city": null
+  },
+  {
+   "name": "Sapporo Breweries",
+   "country_code": "JP",
+   "city": null
+  },
+  {
+   "name": "Schlafly Beer",
+   "country_code": "US",
+   "city": "Missouri"
+  },
+  {
+   "name": "Schofferhofer",
+   "country_code": "DE",
+   "city": null
+  },
+  {
+   "name": "Sea Dog Brewing Co.",
+   "country_code": "US",
+   "city": "Maine"
+  },
+  {
+   "name": "Sierra Nevada Brewing Co.",
+   "country_code": "US",
+   "city": "California"
+  },
+  {
+   "name": "Smithwick's",
+   "country_code": "IE",
+   "city": null
+  },
+  {
+   "name": "Spoetzl Brewery",
+   "country_code": "US",
+   "city": "Texas"
+  },
+  {
+   "name": "St. Bernardus",
+   "country_code": "BE",
+   "city": null
+  },
+  {
+   "name": "Stella Artois",
+   "country_code": "BE",
+   "city": null
+  },
+  {
+   "name": "Stieglbrauerei",
+   "country_code": "AT",
+   "city": null
+  },
+  {
+   "name": "Stone Brewing",
+   "country_code": "US",
+   "city": "California"
+  },
+  {
+   "name": "Strange Days",
+   "country_code": "US",
+   "city": null
+  },
+  {
+   "name": "Strongbow",
+   "country_code": "GB",
+   "city": null
+  },
+  {
+   "name": "The Civil Life Brewing Co.",
+   "country_code": "US",
+   "city": "Missouri"
+  },
+  {
+   "name": "Toppling Goliath Brewing Co.",
+   "country_code": "US",
+   "city": "Iowa"
+  },
+  {
+   "name": "Transparent",
+   "country_code": "US",
+   "city": "Missouri"
+  },
+  {
+   "name": "Tsingtao Brewery",
+   "country_code": "CN",
+   "city": null
+  },
+  {
+   "name": "Uinta Brewing",
+   "country_code": "US",
+   "city": "Utah"
+  },
+  {
+   "name": "Unibroue",
+   "country_code": "CA",
+   "city": null
+  },
+  {
+   "name": "Urban Chestnut Brewing Co.",
+   "country_code": "US",
+   "city": "Missouri"
+  },
+  {
+   "name": "Warsteiner",
+   "country_code": "DE",
+   "city": null
+  },
+  {
+   "name": "Waves Cider Co.",
+   "country_code": "US",
+   "city": "Missouri"
+  },
+  {
+   "name": "WeldWerks Brewing Co.",
+   "country_code": "US",
+   "city": "Colorado"
+  },
+  {
+   "name": "Wiseacre Brewing Co.",
+   "country_code": "US",
+   "city": "Tennessee"
+  },
+  {
+   "name": "Woodchuck Hard Cider",
+   "country_code": "US",
+   "city": "Vermont"
+  },
+  {
+   "name": "Xingu",
+   "country_code": "BR",
+   "city": null
+  },
+  {
+   "name": "Young's",
+   "country_code": "GB",
+   "city": null
+  }
+ ],
+ "beers": [
+  {
+   "sheet_id": 301,
+   "name": "Guinness",
+   "brewery": "Guinness",
+   "style": "Irish Stout",
+   "abv": 4.7,
+   "serving_type": "draft",
+   "tap_number": 1,
+   "size": "pint",
+   "history": "Arthur Guinness signed a 9,000-year lease on the St. James's Gate brewery in Dublin in 1759. The nitrogen pour behind its famous creamy head arrived in the 1950s."
+  },
+  {
+   "sheet_id": 302,
+   "name": "Irish Stout",
+   "brewery": "4 Hands Brewing Co.",
+   "style": "Irish Stout",
+   "abv": 4.5,
+   "serving_type": "draft",
+   "tap_number": 2,
+   "size": "pint",
+   "history": "An Irish-style dry stout from 4 Hands Brewing in St. Louis: dark and roasty, but light-bodied and easy to drink."
+  },
+  {
+   "sheet_id": 303,
+   "name": "Transparent Tippin' Stout",
+   "brewery": "Transparent",
+   "style": "Stout",
+   "abv": 6.8,
+   "serving_type": "draft",
+   "tap_number": 3,
+   "size": "pint",
+   "history": "A smooth, roasty stout with notes of coffee and dark chocolate."
+  },
+  {
+   "sheet_id": 304,
+   "name": "Pilsner Urquell",
+   "brewery": "Plzensky Prazdroj",
+   "style": "Czech Pilsner",
+   "abv": 4.4,
+   "serving_type": "draft",
+   "tap_number": 4,
+   "size": "pint",
+   "history": "First brewed in Plzeň in 1842 by Bavarian brewer Josef Groll, this is the original golden pilsner that most of the world's lagers copy."
+  },
+  {
+   "sheet_id": 305,
+   "name": "Helles Lager",
+   "brewery": "Logboat Brewing Co.",
+   "style": "Munich Helles Lager",
+   "abv": 4.5,
+   "serving_type": "draft",
+   "tap_number": 5,
+   "size": "pint",
+   "history": "From Logboat Brewing, right here in Columbia, Missouri. Helles is Munich's everyday golden lager: soft, bready malt and a clean finish."
+  },
+  {
+   "sheet_id": 306,
+   "name": "Yuengling Lager",
+   "brewery": "D.G. Yuengling & Son",
+   "style": "Amber Lager",
+   "abv": 4.5,
+   "serving_type": "draft",
+   "tap_number": 6,
+   "size": "pint",
+   "history": "Founded in 1829 in Pottsville, Pennsylvania, Yuengling is America's oldest operating brewery. Its amber Traditional Lager has been the flagship since 1987."
+  },
+  {
+   "sheet_id": 307,
+   "name": "Foam Flask",
+   "brewery": "4 Hands Brewing Co.",
+   "style": "Czech Pilsner",
+   "abv": 4.8,
+   "serving_type": "draft",
+   "tap_number": 7,
+   "size": "pint",
+   "history": "A Czech-style pilsner from 4 Hands Brewing in St. Louis: crisp and golden, with a spicy, floral hop bite."
+  },
+  {
+   "sheet_id": 308,
+   "name": "Paulaner Munich Lager",
+   "brewery": "Paulaner Brauerei",
+   "style": "Munich Helles Lager",
+   "abv": 4.9,
+   "serving_type": "draft",
+   "tap_number": 8,
+   "size": "pint",
+   "history": "Paulaner was founded by Minim friars in Munich in 1634 and is one of the six breweries allowed to pour at Oktoberfest. This is its classic golden Munich lager."
+  },
+  {
+   "sheet_id": 309,
+   "name": "Last Flight Mojito Lager",
+   "brewery": "Last Flight",
+   "style": "Lager",
+   "abv": 6.1,
+   "serving_type": "draft",
+   "tap_number": 9,
+   "size": "pint",
+   "history": "A lager inspired by the mojito cocktail, with bright mint and lime character."
+  },
+  {
+   "sheet_id": 310,
+   "name": "Tiny Bomb",
+   "brewery": "Wiseacre Brewing Co.",
+   "style": "Lager",
+   "abv": 4.6,
+   "serving_type": "draft",
+   "tap_number": 10,
+   "size": "pint",
+   "history": "An easy-drinking lager from Wiseacre Brewing in Memphis, Tennessee."
+  },
+  {
+   "sheet_id": 311,
+   "name": "Sippin' Pretty",
+   "brewery": "Odell Brewing Co.",
+   "style": "Fruited Sour Ale",
+   "abv": 4.5,
+   "serving_type": "draft",
+   "tap_number": 11,
+   "size": "pint",
+   "history": "A light, fruity sour ale from Odell Brewing in Fort Collins, Colorado, a brewery Doug Odell and his family opened in 1989."
+  },
+  {
+   "sheet_id": 312,
+   "name": "Peach Cobbler Sour",
+   "brewery": "WeldWerks Brewing Co.",
+   "style": "Fruited Sour Ale",
+   "abv": 5.0,
+   "serving_type": "draft",
+   "tap_number": 12,
+   "size": "pint",
+   "history": "A dessert-inspired sour from WeldWerks Brewing in Greeley, Colorado, with ripe peach and sweet, bakery-style flavors balanced by tartness."
+  },
+  {
+   "sheet_id": 313,
+   "name": "Lindemans Framboise",
+   "brewery": "Brouwerij Lindemans",
+   "style": "Fruited Lambic",
+   "abv": 4.0,
+   "serving_type": "draft",
+   "tap_number": 13,
+   "size": "pint",
+   "history": "The Lindemans family has brewed in Vlezenbeek, just outside Brussels, since 1822. Their lambic ferments with wild yeast and is then blended with raspberries."
+  },
+  {
+   "sheet_id": 314,
+   "name": "Golden Cider",
+   "brewery": "Waves Cider Co.",
+   "style": "Semi-Sweet Cider",
+   "abv": 5.0,
+   "serving_type": "draft",
+   "tap_number": 14,
+   "size": "pint",
+   "history": "A golden Missouri hard cider: crisp apple with a touch of sweetness."
+  },
+  {
+   "sheet_id": 315,
+   "name": "Sweet Lou's Cider",
+   "brewery": "Brick River Cider Co.",
+   "style": "Semi-Sweet Cider",
+   "abv": 5.0,
+   "serving_type": "draft",
+   "tap_number": 15,
+   "size": "pint",
+   "history": "A semi-sweet hard cider from Brick River Cider in St. Louis, made from fresh-pressed apples."
+  },
+  {
+   "sheet_id": 316,
+   "name": "Pumpkin Spice Cider",
+   "brewery": "Brick River Cider Co.",
+   "style": "Semi-Sweet Cider",
+   "abv": 5.0,
+   "serving_type": "draft",
+   "tap_number": 16,
+   "size": "pint",
+   "history": "A seasonal hard cider from Brick River Cider in St. Louis, with fall pumpkin-pie spices."
+  },
+  {
+   "sheet_id": 317,
+   "name": "Pumpkin Ale",
+   "brewery": "Schlafly Beer",
+   "style": "Pumpkin Ale",
+   "abv": 8.0,
+   "serving_type": "draft",
+   "tap_number": 17,
+   "size": "pint",
+   "history": "Schlafly opened in 1991 as St. Louis's first new brewery since Prohibition. Its strong pumpkin ale is brewed with pumpkin and pie spices."
+  },
+  {
+   "sheet_id": 318,
+   "name": "Cautionary Tail",
+   "brewery": "Fat Orange Cat Brew Co.",
+   "style": "Pumpkin Ale",
+   "abv": 8.0,
+   "serving_type": "draft",
+   "tap_number": 18,
+   "size": "pint",
+   "history": "A big, spiced pumpkin ale from Fat Orange Cat Brew Co. in Missouri."
+  },
+  {
+   "sheet_id": 319,
+   "name": "Strange Days Tekkers",
+   "brewery": "Strange Days",
+   "style": "British Brown Ale",
+   "abv": 3.8,
+   "serving_type": "draft",
+   "tap_number": 19,
+   "size": "pint",
+   "history": "A low-strength British-style brown ale, nutty and toasty. \"Tekkers\" is British football slang for great technical skill."
+  },
+  {
+   "sheet_id": 320,
+   "name": "When Pumpkins Fly",
+   "brewery": "2nd Shift Brewing",
+   "style": "Pumpkin Ale",
+   "abv": 6.5,
+   "serving_type": "draft",
+   "tap_number": 20,
+   "size": "pint",
+   "history": "A fall pumpkin ale from 2nd Shift Brewing in St. Louis, with warm autumn spices."
+  },
+  {
+   "sheet_id": 321,
+   "name": "Cyber Sue",
+   "brewery": "Toppling Goliath Brewing Co.",
+   "style": "Hazy IPA",
+   "abv": 7.2,
+   "serving_type": "draft",
+   "tap_number": 21,
+   "size": "pint",
+   "history": "A hazy IPA from Toppling Goliath in Decorah, Iowa, a small-town brewery that became one of the most sought-after hop breweries in the country."
+  },
+  {
+   "sheet_id": 322,
+   "name": "IPA",
+   "brewery": "Odell Brewing Co.",
+   "style": "IPA",
+   "abv": 7.0,
+   "serving_type": "draft",
+   "tap_number": 22,
+   "size": "pint",
+   "history": "Odell's flagship IPA from Fort Collins, Colorado: bold, citrusy and piney hops on a clean malt base."
+  },
+  {
+   "sheet_id": 323,
+   "name": "Snapper",
+   "brewery": "Logboat Brewing Co.",
+   "style": "IPA",
+   "abv": 7.2,
+   "serving_type": "draft",
+   "tap_number": 23,
+   "size": "pint",
+   "history": "From Logboat Brewing, right here in Columbia, Missouri. Snapper is a bold IPA with plenty of citrus and pine hop character."
+  },
+  {
+   "sheet_id": 324,
+   "name": "Dead or Alive",
+   "brewery": "2nd Shift Brewing",
+   "style": "Black IPA",
+   "abv": 7.6,
+   "serving_type": "draft",
+   "tap_number": 24,
+   "size": "pint",
+   "history": "A black IPA from 2nd Shift Brewing in St. Louis: as hoppy as an IPA, but brewed with dark malts for a roasty edge."
+  },
+  {
+   "sheet_id": 325,
+   "name": "Space Camper",
+   "brewery": "Boulevard Brewing Co.",
+   "style": "Session IPA",
+   "abv": 5.4,
+   "serving_type": "draft",
+   "tap_number": 25,
+   "size": "pint",
+   "history": "Boulevard Brewing was founded in Kansas City in 1989. Space Camper is its light, juicy, easy-drinking IPA."
+  },
+  {
+   "sheet_id": 326,
+   "name": "Knothole",
+   "brewery": "Logboat Brewing Co.",
+   "style": "American Brown Ale",
+   "abv": 5.5,
+   "serving_type": "draft",
+   "tap_number": 26,
+   "size": "pint",
+   "history": "From Logboat Brewing, right here in Columbia, Missouri. Knothole is a smooth American brown ale with toasty, caramel malt."
+  },
+  {
+   "sheet_id": 327,
+   "name": "O-Katz Oktoberfest",
+   "brewery": "Urban Chestnut Brewing Co.",
+   "style": "Marzen",
+   "abv": 5.4,
+   "serving_type": "draft",
+   "tap_number": 27,
+   "size": "pint",
+   "history": "Urban Chestnut was founded in St. Louis in 2011 by German-trained brewer Florian Kuplent. O-Katz is its Oktoberfest märzen: amber, malty and toasty."
+  },
+  {
+   "sheet_id": 328,
+   "name": "Samuel Adams Octoberfest",
+   "brewery": "Boston Beer Co.",
+   "style": "Marzen",
+   "abv": 5.3,
+   "serving_type": "draft",
+   "tap_number": 28,
+   "size": "pint",
+   "history": "Boston Beer Co. was founded by Jim Koch in 1984, and Octoberfest is one of Samuel Adams' longest-running seasonals: a toasty amber märzen."
+  },
+  {
+   "sheet_id": 329,
+   "name": "Awwtoberfest",
+   "brewery": "Bluewood Brewing",
+   "style": "Marzen",
+   "abv": 6.3,
+   "serving_type": "draft",
+   "tap_number": 29,
+   "size": "pint",
+   "history": "An Oktoberfest-style märzen from Bluewood Brewing in St. Louis: amber, malty and smooth."
+  },
+  {
+   "sheet_id": 330,
+   "name": "Hefeweizen",
+   "brewery": "KC Bier Co.",
+   "style": "Hefeweizen",
+   "abv": 5.2,
+   "serving_type": "draft",
+   "tap_number": 30,
+   "size": "pint",
+   "history": "KC Bier Co. in Kansas City brews traditional German-style beers. Its hefeweizen has the classic banana and clove notes from Bavarian wheat yeast."
+  },
+  {
+   "sheet_id": 331,
+   "name": "Paulaner Hefeweizen",
+   "brewery": "Paulaner Brauerei",
+   "style": "Hefeweizen",
+   "abv": 5.5,
+   "serving_type": "draft",
+   "tap_number": 31,
+   "size": "pint",
+   "history": "Paulaner, founded by Munich friars in 1634, brews this cloudy Bavarian wheat beer with banana and clove notes from its yeast."
+  },
+  {
+   "sheet_id": 332,
+   "name": "Zwickel",
+   "brewery": "Urban Chestnut Brewing Co.",
+   "style": "Lager",
+   "abv": 5.1,
+   "serving_type": "draft",
+   "tap_number": 32,
+   "size": "pint",
+   "history": "Urban Chestnut's Zwickel is an unfiltered lager, named after the small valve (the \"zwickel\") brewers use to sample beer straight from the tank."
+  },
+  {
+   "sheet_id": 333,
+   "name": "Busch Light",
+   "brewery": "Anheuser-Busch",
+   "style": "American Light Lager",
+   "abv": 4.1,
+   "serving_type": "draft",
+   "tap_number": 33,
+   "size": "pint",
+   "history": "Brewed by Anheuser-Busch in St. Louis. Busch Light joined the family in 1989."
+  },
+  {
+   "sheet_id": 334,
+   "name": "Lite Lager",
+   "brewery": "Logboat Brewing Co.",
+   "style": "American Light Lager",
+   "abv": 4.0,
+   "serving_type": "draft",
+   "tap_number": 34,
+   "size": "pint",
+   "history": "From Logboat Brewing, right here in Columbia, Missouri. A light, crisp, easy-drinking lager."
+  },
+  {
+   "sheet_id": 40,
+   "name": "Art of Neurosis",
+   "brewery": "2nd Shift Brewing",
+   "style": "IPA",
+   "abv": 7.7,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "2nd Shift Brewing's flagship IPA. The St. Louis brewery is known for bold, hop-forward beers."
+  },
+  {
+   "sheet_id": 41,
+   "name": "Little Big Hop",
+   "brewery": "2nd Shift Brewing",
+   "style": "Session IPA",
+   "abv": 4.9,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A light, sessionable IPA from 2nd Shift Brewing in St. Louis: lots of hop flavor in an easy-drinking beer."
+  },
+  {
+   "sheet_id": 42,
+   "name": "Technical Ecstasy",
+   "brewery": "2nd Shift Brewing",
+   "style": "Czech Pilsner",
+   "abv": 5.4,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A crisp, Czech-style pilsner from 2nd Shift Brewing in St. Louis."
+  },
+  {
+   "sheet_id": 43,
+   "name": "City Wide Pale Ale",
+   "brewery": "4 Hands Brewing Co.",
+   "style": "American Pale Ale",
+   "abv": 5.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A balanced American pale ale from 4 Hands Brewing in St. Louis."
+  },
+  {
+   "sheet_id": 44,
+   "name": "Divided Sky Rye",
+   "brewery": "4 Hands Brewing Co.",
+   "style": "IPA",
+   "abv": 6.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A rye IPA from 4 Hands Brewing in St. Louis. Rye malt adds a spicy, dry edge to the hops."
+  },
+  {
+   "sheet_id": 45,
+   "name": "Incarnation",
+   "brewery": "4 Hands Brewing Co.",
+   "style": "IPA",
+   "abv": 6.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "An IPA from 4 Hands Brewing in St. Louis, with bright, fruity hop character."
+  },
+  {
+   "sheet_id": 254,
+   "name": "Pineapple Mango Seltzer",
+   "brewery": "4 Hands Brewing Co.",
+   "style": "Seltzer",
+   "abv": 4.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A light hard seltzer from 4 Hands Brewing in St. Louis, flavored with pineapple and mango."
+  },
+  {
+   "sheet_id": 255,
+   "name": "Ripple",
+   "brewery": "4 Hands Brewing Co.",
+   "style": "Witbier",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A Belgian-style witbier from 4 Hands Brewing in St. Louis: hazy and refreshing, with citrus and spice."
+  },
+  {
+   "sheet_id": 256,
+   "name": "Single Speed",
+   "brewery": "4 Hands Brewing Co.",
+   "style": "American Blonde Ale",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A light, easy-drinking blonde ale from 4 Hands Brewing in St. Louis."
+  },
+  {
+   "sheet_id": 257,
+   "name": "Boone County Brown",
+   "brewery": "Boone County",
+   "style": "American Brown Ale",
+   "abv": 4.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A smooth American brown ale named for Boone County, Columbia's home county."
+  },
+  {
+   "sheet_id": 258,
+   "name": "Pale Ale",
+   "brewery": "Boulevard Brewing Co.",
+   "style": "American Pale Ale",
+   "abv": 4.9,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Boulevard Pale Ale was the very first beer John McDonald brewed when he opened Boulevard in Kansas City in 1989."
+  },
+  {
+   "sheet_id": 259,
+   "name": "Space Camper",
+   "brewery": "Boulevard Brewing Co.",
+   "style": "IPA",
+   "abv": 5.9,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Boulevard Brewing was founded in Kansas City in 1989. Space Camper is its light, juicy, easy-drinking IPA."
+  },
+  {
+   "sheet_id": 260,
+   "name": "Tank 7",
+   "brewery": "Boulevard Brewing Co.",
+   "style": "Saison",
+   "abv": 8.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Named after the fermenting tank that gave Boulevard's brewers trouble until this beer came out of it. A strong, dry, peppery farmhouse ale."
+  },
+  {
+   "sheet_id": 261,
+   "name": "Unfiltered Wheat",
+   "brewery": "Boulevard Brewing Co.",
+   "style": "American Wheat Ale",
+   "abv": 4.6,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Boulevard's best-selling beer: a hazy, refreshing American wheat ale, traditionally served with a lemon."
+  },
+  {
+   "sheet_id": 262,
+   "name": "Cornerstone",
+   "brewery": "Brick River Cider Co.",
+   "style": "Semi-Sweet Cider",
+   "abv": 5.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A semi-sweet hard cider from Brick River Cider in St. Louis."
+  },
+  {
+   "sheet_id": 263,
+   "name": "Crisp Apple",
+   "brewery": "Brick River Cider Co.",
+   "style": "Semi-Sweet Cider",
+   "abv": 5.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A crisp, fresh-apple hard cider from Brick River Cider in St. Louis."
+  },
+  {
+   "sheet_id": 264,
+   "name": "Homestead",
+   "brewery": "Brick River Cider Co.",
+   "style": "Semi-Sweet Cider",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A semi-sweet hard cider from Brick River Cider in St. Louis."
+  },
+  {
+   "sheet_id": 265,
+   "name": "Busch",
+   "brewery": "Anheuser-Busch",
+   "style": "American Adjunct Lager",
+   "abv": 4.3,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "Introduced by Anheuser-Busch of St. Louis in 1955, Busch is a light, crisp American lager."
+  },
+  {
+   "sheet_id": 266,
+   "name": "Busch Light",
+   "brewery": "Anheuser-Busch",
+   "style": "American Adjunct Lager",
+   "abv": 3.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "Brewed by Anheuser-Busch in St. Louis. Busch Light joined the family in 1989."
+  },
+  {
+   "sheet_id": 267,
+   "name": "American Brown Ale",
+   "brewery": "The Civil Life Brewing Co.",
+   "style": "American Brown Ale",
+   "abv": 4.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A smooth American brown ale from The Civil Life Brewing Co. in St. Louis, a brewery known for easy-drinking, sessionable beers."
+  },
+  {
+   "sheet_id": 268,
+   "name": "Cream Ale",
+   "brewery": "The Civil Life Brewing Co.",
+   "style": "Cream Ale",
+   "abv": 4.3,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A cream ale from The Civil Life Brewing Co. in St. Louis. The cream ale is a light, smooth American style dating back to the 1800s."
+  },
+  {
+   "sheet_id": 269,
+   "name": "Bobber",
+   "brewery": "Logboat Brewing Co.",
+   "style": "Vienna Lager",
+   "abv": 4.9,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "From Logboat Brewing, right here in Columbia, Missouri. Bobber is a Vienna lager: amber, lightly toasty and clean."
+  },
+  {
+   "sheet_id": 270,
+   "name": "Dark Matter",
+   "brewery": "Logboat Brewing Co.",
+   "style": "Porter",
+   "abv": 6.6,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "From Logboat Brewing, right here in Columbia, Missouri. Dark Matter is a roasty porter with chocolate and coffee notes."
+  },
+  {
+   "sheet_id": 271,
+   "name": "Lookout",
+   "brewery": "Logboat Brewing Co.",
+   "style": "American Pale Ale",
+   "abv": 5.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "From Logboat Brewing, right here in Columbia, Missouri. Lookout is a balanced American pale ale."
+  },
+  {
+   "sheet_id": 272,
+   "name": "Shiphead",
+   "brewery": "Logboat Brewing Co.",
+   "style": "Fruited Wheat Ale",
+   "abv": 5.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "From Logboat Brewing, right here in Columbia, Missouri. Shiphead is a light, refreshing wheat ale."
+  },
+  {
+   "sheet_id": 273,
+   "name": "Snapper",
+   "brewery": "Logboat Brewing Co.",
+   "style": "IPA",
+   "abv": 7.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "From Logboat Brewing, right here in Columbia, Missouri. Snapper is a bold IPA with plenty of citrus and pine hop character."
+  },
+  {
+   "sheet_id": 274,
+   "name": "Chugsuckle Sunshine",
+   "brewery": "Mother's Brewing Co.",
+   "style": "Hazy IPA",
+   "abv": 6.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A juicy hazy IPA from Mother's Brewing Co. in Springfield, Missouri."
+  },
+  {
+   "sheet_id": 275,
+   "name": "Lil Helper",
+   "brewery": "Mother's Brewing Co.",
+   "style": "Hazy IPA",
+   "abv": 7.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A hazy IPA from Mother's Brewing Co. in Springfield, Missouri, soft and fruity with low bitterness."
+  },
+  {
+   "sheet_id": 276,
+   "name": "Saison De Lis",
+   "brewery": "Perennial Artisan Ales",
+   "style": "Saison",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A saison from Perennial Artisan Ales in St. Louis, brewed with chamomile for a soft, floral character."
+  },
+  {
+   "sheet_id": 277,
+   "name": "Southside Blonde",
+   "brewery": "Perennial Artisan Ales",
+   "style": "Belgian Blonde Ale",
+   "abv": 5.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A Belgian-style blonde ale from Perennial Artisan Ales in St. Louis."
+  },
+  {
+   "sheet_id": 278,
+   "name": "Quirk Blackberry Sage Seltzer",
+   "brewery": "Boulevard Brewing Co.",
+   "style": "Seltzer",
+   "abv": 4.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Quirk is Boulevard Brewing's hard seltzer line from Kansas City. This one pairs blackberry with herbal sage."
+  },
+  {
+   "sheet_id": 279,
+   "name": "Quirk Blueberry Lemon Seltzer",
+   "brewery": "Boulevard Brewing Co.",
+   "style": "Seltzer",
+   "abv": 4.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Quirk is Boulevard Brewing's hard seltzer line from Kansas City. This one pairs blueberry with lemon."
+  },
+  {
+   "sheet_id": 280,
+   "name": "Quirk Cherry Blossom Lime Seltzer",
+   "brewery": "Boulevard Brewing Co.",
+   "style": "Seltzer",
+   "abv": 4.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Quirk is Boulevard Brewing's hard seltzer line from Kansas City. This one pairs floral cherry blossom with lime."
+  },
+  {
+   "sheet_id": 281,
+   "name": "Quirk Strawberry Basil Seltzer",
+   "brewery": "Boulevard Brewing Co.",
+   "style": "Seltzer",
+   "abv": 4.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Quirk is Boulevard Brewing's hard seltzer line from Kansas City. This one pairs strawberry with basil."
+  },
+  {
+   "sheet_id": 282,
+   "name": "Hefeweizen",
+   "brewery": "Schlafly Beer",
+   "style": "Hefeweizen",
+   "abv": 3.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Schlafly opened in 1991 as St. Louis's first new brewery since Prohibition. Its hefeweizen is a cloudy, refreshing wheat beer."
+  },
+  {
+   "sheet_id": 283,
+   "name": "Kolsch",
+   "brewery": "Schlafly Beer",
+   "style": "Kolsch",
+   "abv": 4.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Schlafly's take on kölsch, the crisp, golden ale of Cologne, Germany."
+  },
+  {
+   "sheet_id": 284,
+   "name": "Oatmeal Stout",
+   "brewery": "Schlafly Beer",
+   "style": "Oatmeal Stout",
+   "abv": 5.7,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Schlafly's oatmeal stout from St. Louis: oats give it a silky body under roasty coffee and chocolate notes."
+  },
+  {
+   "sheet_id": 285,
+   "name": "Oktoberfest (Fall)",
+   "brewery": "Schlafly Beer",
+   "style": "Marzen",
+   "abv": 6.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "Schlafly's fall Oktoberfest märzen: amber, malty and toasty."
+  },
+  {
+   "sheet_id": 286,
+   "name": "Pale Ale",
+   "brewery": "Schlafly Beer",
+   "style": "English Pale Ale",
+   "abv": 4.4,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "An English-style pale ale from Schlafly, the St. Louis brewery that opened in 1991 as the city's first new brewery since Prohibition."
+  },
+  {
+   "sheet_id": 287,
+   "name": "Pumpkin (Fall)",
+   "brewery": "Schlafly Beer",
+   "style": "Pumpkin Ale",
+   "abv": 8.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Schlafly's strong fall pumpkin ale, brewed with pumpkin and pie spices."
+  },
+  {
+   "sheet_id": 288,
+   "name": "Rspb Hef (Spring/Summer)",
+   "brewery": "Schlafly Beer",
+   "style": "Hefeweizen",
+   "abv": 4.1,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A spring and summer raspberry hefeweizen from Schlafly in St. Louis."
+  },
+  {
+   "sheet_id": 289,
+   "name": "White Lager",
+   "brewery": "Schlafly Beer",
+   "style": "Lager",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A crisp, light lager from Schlafly in St. Louis."
+  },
+  {
+   "sheet_id": 290,
+   "name": "Schnickelfritz",
+   "brewery": "Urban Chestnut Brewing Co.",
+   "style": "Hefeweizen",
+   "abv": 4.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "Urban Chestnut's Bavarian-style wheat beer, with banana and clove notes from the yeast. \"Schnickelfritz\" is an old German nickname for a mischievous kid."
+  },
+  {
+   "sheet_id": 291,
+   "name": "Stammtisch",
+   "brewery": "Urban Chestnut Brewing Co.",
+   "style": "German Pilsner",
+   "abv": 5.4,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A German-style pilsner from Urban Chestnut in St. Louis. A \"Stammtisch\" is the regulars' table at a German pub."
+  },
+  {
+   "sheet_id": 292,
+   "name": "Stlipa",
+   "brewery": "Urban Chestnut Brewing Co.",
+   "style": "Double IPA",
+   "abv": 8.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "A big, hop-loaded double IPA from Urban Chestnut in St. Louis."
+  },
+  {
+   "sheet_id": 293,
+   "name": "Underdog",
+   "brewery": "Urban Chestnut Brewing Co.",
+   "style": "American Adjunct Lager",
+   "abv": 4.7,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "Urban Chestnut's easy-drinking, Bavarian-inspired lager."
+  },
+  {
+   "sheet_id": 294,
+   "name": "Zwickel",
+   "brewery": "Urban Chestnut Brewing Co.",
+   "style": "Munich Helles Lager",
+   "abv": 4.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "Urban Chestnut's Zwickel is an unfiltered lager, named after the small valve (the \"zwickel\") brewers use to sample beer straight from the tank."
+  },
+  {
+   "sheet_id": 295,
+   "name": "Dry Cider",
+   "brewery": "Waves Cider Co.",
+   "style": "Cider",
+   "abv": 6.9,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A dry hard cider from Waves Cider Co. in Missouri: crisp, tart apple."
+  },
+  {
+   "sheet_id": 296,
+   "name": "Semi-Sweet Cider",
+   "brewery": "Waves Cider Co.",
+   "style": "Cider",
+   "abv": 6.9,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A semi-sweet hard cider from Waves Cider Co. in Missouri."
+  },
+  {
+   "sheet_id": 46,
+   "name": "Fosters",
+   "brewery": "Foster's",
+   "style": "American Adjunct Lager",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "25.4oz",
+   "history": "Foster's was first brewed in Melbourne, Australia, in 1888 by American-born brothers William and Ralph Foster."
+  },
+  {
+   "sheet_id": 47,
+   "name": "Grapefruit Radler",
+   "brewery": "Stieglbrauerei",
+   "style": "Radler",
+   "abv": 2.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "Stiegl has brewed in Salzburg, Austria, since 1492. A radler (German for \"cyclist\") mixes beer with juice; this one uses grapefruit."
+  },
+  {
+   "sheet_id": 48,
+   "name": "Lemon Radler",
+   "brewery": "Stieglbrauerei",
+   "style": "Radler",
+   "abv": 2.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "Stiegl has brewed in Salzburg, Austria, since 1492. A radler (German for \"cyclist\") mixes beer with juice; this one uses lemon."
+  },
+  {
+   "sheet_id": 49,
+   "name": "Chimay Dark Grande Reserve (blue)",
+   "brewery": "Bieres de Chimay",
+   "style": "Belgian Strong Dark Ale",
+   "abv": 9.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Brewed by Trappist monks at Scourmont Abbey in Belgium, who have made beer since 1862. Blue was first brewed in 1956 as a Christmas beer."
+  },
+  {
+   "sheet_id": 50,
+   "name": "Chimay Premiere (red)",
+   "brewery": "Bieres de Chimay",
+   "style": "Dubbel",
+   "abv": 7.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "The original Chimay, brewed by Trappist monks at Scourmont Abbey in Belgium: a copper dubbel with dark fruit notes."
+  },
+  {
+   "sheet_id": 51,
+   "name": "Chimay Tripel (white)",
+   "brewery": "Bieres de Chimay",
+   "style": "Tripel",
+   "abv": 8.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Chimay's golden, dry tripel, first brewed by the monks of Scourmont Abbey in 1966."
+  },
+  {
+   "sheet_id": 52,
+   "name": "Delirium Nocturnum",
+   "brewery": "Brouwerij Huyghe",
+   "style": "Belgian Strong Dark Ale",
+   "abv": 8.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "The dark, spicy sibling of Delirium Tremens from Brouwerij Huyghe in Melle, Belgium. Look for the pink elephants on the label."
+  },
+  {
+   "sheet_id": 53,
+   "name": "Delirium Tremens",
+   "brewery": "Brouwerij Huyghe",
+   "style": "Belgian Strong Pale Ale",
+   "abv": 8.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "From Brouwerij Huyghe in Melle, Belgium, and known for its pink elephant label. Fruity, spicy and much stronger than it tastes."
+  },
+  {
+   "sheet_id": 54,
+   "name": "Duchesse de Bourgogne",
+   "brewery": "Brouwerij Verhaeghe",
+   "style": "Flanders Red Ale",
+   "abv": 6.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "A Flanders red ale named in honor of Mary of Burgundy, aged in oak barrels for a sweet-and-sour flavor."
+  },
+  {
+   "sheet_id": 55,
+   "name": "Duvel",
+   "brewery": "Duvel Moortgat",
+   "style": "Belgian Strong Pale Ale",
+   "abv": 8.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Duvel means \"devil\" in the local Flemish dialect, a nod to its surprising strength. The Moortgat family founded the brewery in 1871."
+  },
+  {
+   "sheet_id": 56,
+   "name": "Gulden Draak",
+   "brewery": "Brouwerij Van Steenberge",
+   "style": "Belgian Strong Dark Ale",
+   "abv": 10.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Named after the gilded dragon on top of the belfry in Ghent, Belgium. A rich, dark, strong ale."
+  },
+  {
+   "sheet_id": 57,
+   "name": "Hoegaarden",
+   "brewery": "Brouwerij Hoegaarden",
+   "style": "Witbier",
+   "abv": 4.9,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Milkman Pierre Celis revived the forgotten witbier style in the Belgian village of Hoegaarden in 1966. Brewed with coriander and orange peel."
+  },
+  {
+   "sheet_id": 58,
+   "name": "Karmeliet Tripel",
+   "brewery": "Brouwerij Bosteels",
+   "style": "Tripel",
+   "abv": 8.4,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Brewed with three grains (wheat, oats and barley), based on a 1679 recipe from Carmelite monks in Dendermonde, Belgium."
+  },
+  {
+   "sheet_id": 59,
+   "name": "La Chouffe",
+   "brewery": "Brasserie d'Achouffe",
+   "style": "Belgian Strong Pale Ale",
+   "abv": 8.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "From Brasserie d'Achouffe in the Belgian Ardennes, founded in 1982 by two brothers-in-law. Look for the gnome on the label."
+  },
+  {
+   "sheet_id": 60,
+   "name": "Leffe Blonde",
+   "brewery": "Leffe",
+   "style": "Belgian Blonde Ale",
+   "abv": 6.6,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Named for the Abbey of Notre-Dame de Leffe in Belgium, where monks brewed as early as 1240. A golden, fruity abbey ale."
+  },
+  {
+   "sheet_id": 61,
+   "name": "Lindemans Framboise (raspberry)",
+   "brewery": "Brouwerij Lindemans",
+   "style": "Fruited Lambic",
+   "abv": 4.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "The Lindemans family has brewed in Vlezenbeek, just outside Brussels, since 1822. Their lambic ferments with wild yeast and is then blended with raspberries."
+  },
+  {
+   "sheet_id": 62,
+   "name": "Lindemans Kriek (cherry)",
+   "brewery": "Brouwerij Lindemans",
+   "style": "Fruited Lambic",
+   "abv": 4.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Lindemans' kriek blends spontaneously fermented lambic with cherries, a Belgian tradition near Brussels."
+  },
+  {
+   "sheet_id": 63,
+   "name": "Lindemans Peche (peach)",
+   "brewery": "Brouwerij Lindemans",
+   "style": "Fruited Lambic",
+   "abv": 4.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Lindemans' pêche blends spontaneously fermented lambic with peaches, from the family brewery near Brussels."
+  },
+  {
+   "sheet_id": 64,
+   "name": "Orval Trappist Ale",
+   "brewery": "Brasserie d'Orval",
+   "style": "Belgian Pale Ale",
+   "abv": 6.9,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Brewed at Orval Abbey since 1931. Legend says a countess's lost ring was returned by a trout, which is why a trout is on the label. Wild yeast keeps changing its flavor as it ages."
+  },
+  {
+   "sheet_id": 65,
+   "name": "Rochefort 10",
+   "brewery": "Brasserie de Rochefort",
+   "style": "Belgian Strong Dark Ale",
+   "abv": 11.3,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "The strongest of the Trappist ales from the Abbey of Saint-Rémy in Rochefort, Belgium: rich, dark and warming."
+  },
+  {
+   "sheet_id": 66,
+   "name": "Rochefort 6",
+   "brewery": "Brasserie de Rochefort",
+   "style": "Dubbel",
+   "abv": 7.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "The lightest of the Trappist ales from the Abbey of Saint-Rémy in Rochefort, Belgium: a malty, dark-fruit dubbel."
+  },
+  {
+   "sheet_id": 67,
+   "name": "Rochefort 8",
+   "brewery": "Brasserie de Rochefort",
+   "style": "Belgian Strong Dark Ale",
+   "abv": 9.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "A strong dark Trappist ale from the Abbey of Saint-Rémy in Rochefort, Belgium."
+  },
+  {
+   "sheet_id": 68,
+   "name": "Saison Dupont",
+   "brewery": "Brasserie Dupont",
+   "style": "Saison",
+   "abv": 6.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "From the Dupont family farm brewery in Tourpes, Belgium. Widely considered the benchmark for the saison style."
+  },
+  {
+   "sheet_id": 69,
+   "name": "St. Bernardus Abt 12",
+   "brewery": "St. Bernardus",
+   "style": "Belgian Strong Dark Ale",
+   "abv": 10.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "From 1946 to 1992, St. Bernardus brewed beer under license for the Trappist monks of Westvleteren. The Abt 12 is its rich, dark quadrupel."
+  },
+  {
+   "sheet_id": 70,
+   "name": "St. Bernardus Tripel",
+   "brewery": "St. Bernardus",
+   "style": "Tripel",
+   "abv": 8.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "A strong golden tripel from St. Bernardus in Watou, Belgium."
+  },
+  {
+   "sheet_id": 71,
+   "name": "St. Bernardus Witbier",
+   "brewery": "St. Bernardus",
+   "style": "Witbier",
+   "abv": 5.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "A Belgian witbier from St. Bernardus, brewed with the help of witbier pioneer Pierre Celis."
+  },
+  {
+   "sheet_id": 72,
+   "name": "Stella Artois",
+   "brewery": "Stella Artois",
+   "style": "Euro Pale Lager",
+   "abv": 5.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Stella Artois traces its roots to the Den Hoorn brewery in Leuven, Belgium, from 1366. It was first brewed as a Christmas beer in 1926; \"Stella\" means star."
+  },
+  {
+   "sheet_id": 73,
+   "name": "Stella Cidre",
+   "brewery": "Stella Artois",
+   "style": "Semi-Sweet Cider",
+   "abv": 4.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A crisp hard cider from Stella Artois of Leuven, Belgium."
+  },
+  {
+   "sheet_id": 74,
+   "name": "Westmalle Dubbel",
+   "brewery": "Brouwerij der Trappisten van Westmalle",
+   "style": "Dubbel",
+   "abv": 7.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "A dark, fruity dubbel brewed by Trappist monks at Westmalle Abbey in Belgium."
+  },
+  {
+   "sheet_id": 75,
+   "name": "Westmalle Tripel",
+   "brewery": "Brouwerij der Trappisten van Westmalle",
+   "style": "Tripel",
+   "abv": 9.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Brewed by Trappist monks at Westmalle Abbey since 1934, and widely considered the first modern tripel."
+  },
+  {
+   "sheet_id": 76,
+   "name": "Xingu Black Beer",
+   "brewery": "Xingu",
+   "style": "Dark Lager",
+   "abv": 4.7,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A Brazilian black lager named for the Xingu River region of the Amazon. Smooth and dark, but light-bodied."
+  },
+  {
+   "sheet_id": 79,
+   "name": "Mind Haze",
+   "brewery": "Firestone Walker Brewing Co.",
+   "style": "Hazy IPA",
+   "abv": 6.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A hazy IPA from Firestone Walker in Paso Robles, California."
+  },
+  {
+   "sheet_id": 80,
+   "name": "805",
+   "brewery": "Firestone Walker Brewing Co.",
+   "style": "Blonde Ale",
+   "abv": 4.7,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Named after the area code of California's Central Coast, where Firestone Walker brews. A light, easy-drinking blonde ale."
+  },
+  {
+   "sheet_id": 81,
+   "name": "Union Jack",
+   "brewery": "Firestone Walker Brewing Co.",
+   "style": "IPA",
+   "abv": 7.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Firestone Walker's flagship West Coast IPA from Paso Robles, California."
+  },
+  {
+   "sheet_id": 83,
+   "name": "Daytime",
+   "brewery": "Lagunitas Brewing Co.",
+   "style": "Session IPA",
+   "abv": 4.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A light, low-calorie session IPA from Lagunitas in Petaluma, California, founded by Tony Magee in 1993."
+  },
+  {
+   "sheet_id": 84,
+   "name": "Hoppy Refresher",
+   "brewery": "Lagunitas Brewing Co.",
+   "style": "Sparkling Water",
+   "abv": 0.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A non-alcoholic sparkling water infused with hops from Lagunitas in Petaluma, California."
+  },
+  {
+   "sheet_id": 85,
+   "name": "IPA",
+   "brewery": "Lagunitas Brewing Co.",
+   "style": "IPA",
+   "abv": 5.7,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Lagunitas' flagship IPA from Petaluma, California, the brewery Tony Magee founded in 1993."
+  },
+  {
+   "sheet_id": 86,
+   "name": "Lil' Sumpin'",
+   "brewery": "Lagunitas Brewing Co.",
+   "style": "IPA",
+   "abv": 7.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A hoppy wheat ale from Lagunitas in Petaluma, California."
+  },
+  {
+   "sheet_id": 87,
+   "name": "Old Rasputin",
+   "brewery": "North Coast Brewing Co.",
+   "style": "Imperial Stout",
+   "abv": 9.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A Russian imperial stout named after the Russian mystic Grigori Rasputin, from North Coast Brewing in Fort Bragg, California."
+  },
+  {
+   "sheet_id": 88,
+   "name": "Scrimshaw",
+   "brewery": "North Coast Brewing Co.",
+   "style": "German Pilsner",
+   "abv": 4.4,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A crisp pilsner from North Coast Brewing in Fort Bragg, California, named after the art of carving on whale bone."
+  },
+  {
+   "sheet_id": 89,
+   "name": "Hazy Little Thing",
+   "brewery": "Sierra Nevada Brewing Co.",
+   "style": "Hazy IPA",
+   "abv": 6.7,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A hazy IPA from Sierra Nevada in Chico, California."
+  },
+  {
+   "sheet_id": 90,
+   "name": "Torpedo",
+   "brewery": "Sierra Nevada Brewing Co.",
+   "style": "IPA",
+   "abv": 7.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "Named after the \"hop torpedo,\" a device Sierra Nevada invented to pull more aroma from whole hops."
+  },
+  {
+   "sheet_id": 91,
+   "name": "Pale Ale",
+   "brewery": "Sierra Nevada Brewing Co.",
+   "style": "American Pale Ale",
+   "abv": 5.6,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "First brewed in 1980 by Ken Grossman in Chico, California. Its piney, grapefruity Cascade hops helped start the American craft beer boom."
+  },
+  {
+   "sheet_id": 92,
+   "name": "Arrogant Bastard",
+   "brewery": "Stone Brewing",
+   "style": "American Strong Ale",
+   "abv": 7.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "Released by Stone Brewing in 1997 with the warning \"you're not worthy.\" A big, bitter, aggressively hoppy strong ale."
+  },
+  {
+   "sheet_id": 93,
+   "name": "IPA",
+   "brewery": "Stone Brewing",
+   "style": "IPA",
+   "abv": 6.9,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Stone Brewing's flagship West Coast IPA, first brewed in 1997 in San Diego County."
+  },
+  {
+   "sheet_id": 94,
+   "name": "Labatt Blue",
+   "brewery": "Labatt",
+   "style": "American Adjunct Lager",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Labatt was founded in London, Ontario, in 1847. Labatt Blue got its name in 1951 from the color of its label."
+  },
+  {
+   "sheet_id": 95,
+   "name": "Moosehead",
+   "brewery": "Moosehead Breweries",
+   "style": "American Adjunct Lager",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Moosehead is Canada's oldest independent brewery, founded in 1867 and still run by the Oland family in New Brunswick."
+  },
+  {
+   "sheet_id": 96,
+   "name": "Blanche de Chambly",
+   "brewery": "Unibroue",
+   "style": "Witbier",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A Belgian-style witbier from Unibroue in Chambly, Quebec, brewed with spices and orange peel."
+  },
+  {
+   "sheet_id": 97,
+   "name": "La Fin du Monde",
+   "brewery": "Unibroue",
+   "style": "Tripel",
+   "abv": 9.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Unibroue's strong golden tripel from Quebec. Its name means \"the end of the world,\" a tribute to the explorers who thought they had reached it."
+  },
+  {
+   "sheet_id": 98,
+   "name": "Tsingtao",
+   "brewery": "Tsingtao Brewery",
+   "style": "Euro Pale Lager",
+   "abv": 4.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Tsingtao Brewery was founded in Qingdao, China, in 1903 by German and British settlers."
+  },
+  {
+   "sheet_id": 99,
+   "name": "White Rascal",
+   "brewery": "Avery Brewing Co.",
+   "style": "Witbier",
+   "abv": 5.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A Belgian-style witbier from Avery Brewing in Boulder, Colorado, brewed with coriander and orange peel."
+  },
+  {
+   "sheet_id": 297,
+   "name": "Island Rascal",
+   "brewery": "Avery Brewing Co.",
+   "style": "Witbier",
+   "abv": 5.6,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A tropical twist on Avery's White Rascal witbier from Boulder, Colorado."
+  },
+  {
+   "sheet_id": 100,
+   "name": "Vanilla Porter",
+   "brewery": "Breckenridge Brewery",
+   "style": "American Porter",
+   "abv": 4.7,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A smooth porter brewed with vanilla beans from Breckenridge Brewery in Colorado."
+  },
+  {
+   "sheet_id": 101,
+   "name": "Coors Banquet",
+   "brewery": "Coors Brewing Co.",
+   "style": "Lager",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Brewed in Golden, Colorado, since 1873. It's called \"Banquet\" because miners used to drink it at their banquets."
+  },
+  {
+   "sheet_id": 102,
+   "name": "Sour Rose",
+   "brewery": "Crooked Stave Artisan Beer Project",
+   "style": "Fruited Sour Ale",
+   "abv": 4.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A fruited sour from Crooked Stave in Denver, a brewery that specializes in wild and barrel-aged beers."
+  },
+  {
+   "sheet_id": 103,
+   "name": "Titan IPA",
+   "brewery": "Great Divide Brewing Co.",
+   "style": "IPA",
+   "abv": 6.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A big, hoppy IPA from Great Divide Brewing in Denver."
+  },
+  {
+   "sheet_id": 104,
+   "name": "Yeti",
+   "brewery": "Great Divide Brewing Co.",
+   "style": "Imperial Stout",
+   "abv": 9.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Great Divide's imperial stout from Denver: rich, roasty and strong."
+  },
+  {
+   "sheet_id": 105,
+   "name": "Nitro Milk Stout",
+   "brewery": "Left Hand Brewing Co.",
+   "style": "Milk Stout",
+   "abv": 6.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "From Left Hand Brewing in Longmont, Colorado, the first nitro beer sold in a bottle without a widget. Pour it hard for a creamy cascade."
+  },
+  {
+   "sheet_id": 106,
+   "name": "Fat Tire",
+   "brewery": "New Belgium Brewing",
+   "style": "Blonde Ale",
+   "abv": 5.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Named after the bike co-founder Jeff Lebesch rode through Belgium, where he got the idea for New Belgium Brewing in Fort Collins, Colorado."
+  },
+  {
+   "sheet_id": 107,
+   "name": "Voodoo Ranger",
+   "brewery": "New Belgium Brewing",
+   "style": "IPA",
+   "abv": 7.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "New Belgium's flagship IPA from Fort Collins, Colorado."
+  },
+  {
+   "sheet_id": 108,
+   "name": "VR Juice Force",
+   "brewery": "New Belgium Brewing",
+   "style": "Double IPA",
+   "abv": 9.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A juicy, tropical imperial IPA from New Belgium's Voodoo Ranger line."
+  },
+  {
+   "sheet_id": 109,
+   "name": "Imp. Voodoo Rgr",
+   "brewery": "New Belgium Brewing",
+   "style": "Double IPA",
+   "abv": 9.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A strong imperial IPA from New Belgium's Voodoo Ranger line."
+  },
+  {
+   "sheet_id": 110,
+   "name": "90 Shilling",
+   "brewery": "Odell Brewing Co.",
+   "style": "Scottish Export Ale",
+   "abv": 5.3,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Odell's first beer, named after the old Scottish system that taxed beer by strength in shillings. A smooth, malty amber ale."
+  },
+  {
+   "sheet_id": 111,
+   "name": "Hazer Tag",
+   "brewery": "Odell Brewing Co.",
+   "style": "IPA",
+   "abv": 7.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A hazy IPA from Odell Brewing in Fort Collins, Colorado."
+  },
+  {
+   "sheet_id": 112,
+   "name": "IPA",
+   "brewery": "Odell Brewing Co.",
+   "style": "IPA",
+   "abv": 7.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Odell's flagship IPA from Fort Collins, Colorado: bold, citrusy and piney hops on a clean malt base."
+  },
+  {
+   "sheet_id": 113,
+   "name": "Lagerado",
+   "brewery": "Odell Brewing Co.",
+   "style": "Lager",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A crisp lager from Odell Brewing in Fort Collins, Colorado."
+  },
+  {
+   "sheet_id": 114,
+   "name": "Sippin Pretty",
+   "brewery": "Odell Brewing Co.",
+   "style": "Fruited Sour Ale",
+   "abv": 4.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A light, fruity sour ale from Odell Brewing in Fort Collins, Colorado."
+  },
+  {
+   "sheet_id": 115,
+   "name": "Dale's Pale Ale",
+   "brewery": "Oskar Blues Brewery",
+   "style": "Strong Pale Ale",
+   "abv": 6.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "In 2002, Oskar Blues in Lyons, Colorado, put Dale's Pale Ale in cans, helping start the craft beer canning movement."
+  },
+  {
+   "sheet_id": 116,
+   "name": "Mama's Little Yella Pils",
+   "brewery": "Oskar Blues Brewery",
+   "style": "Czech Pilsner",
+   "abv": 5.3,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A crisp Czech-style pilsner from Oskar Blues in Colorado."
+  },
+  {
+   "sheet_id": 117,
+   "name": "Free Wave",
+   "brewery": "Athletic Brewing Co.",
+   "style": "Hazy IPA",
+   "abv": 0.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A non-alcoholic hazy IPA from Athletic Brewing, a Connecticut brewery that makes only non-alcoholic beer."
+  },
+  {
+   "sheet_id": 118,
+   "name": "IPA",
+   "brewery": "Athletic Brewing Co.",
+   "style": "IPA",
+   "abv": 0.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A non-alcoholic IPA from Athletic Brewing, a Connecticut brewery that makes only non-alcoholic beer."
+  },
+  {
+   "sheet_id": 119,
+   "name": "Upside Dawn",
+   "brewery": "Athletic Brewing Co.",
+   "style": "Blonde Ale",
+   "abv": 0.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A non-alcoholic golden ale from Athletic Brewing, a Connecticut brewery that makes only non-alcoholic beer."
+  },
+  {
+   "sheet_id": 120,
+   "name": "Czechvar Lager",
+   "brewery": "Budejovicky Budvar",
+   "style": "Czech Pilsner",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Brewed by Budějovický Budvar in České Budějovice, Czech Republic, the town that gave the name \"Budweiser\" to the world."
+  },
+  {
+   "sheet_id": 121,
+   "name": "Pilsner Urquell",
+   "brewery": "Plzensky Prazdroj",
+   "style": "Czech Pilsner",
+   "abv": 4.4,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "First brewed in Plzeň in 1842 by Bavarian brewer Josef Groll, this is the original golden pilsner that most of the world's lagers copy."
+  },
+  {
+   "sheet_id": 122,
+   "name": "Praga",
+   "brewery": "Praga",
+   "style": "Lager",
+   "abv": 4.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A Czech pale lager. Praga is the Czech name for Prague."
+  },
+  {
+   "sheet_id": 123,
+   "name": "Rebel",
+   "brewery": "Pivovar Rebel",
+   "style": "Session IPA",
+   "abv": 4.4,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "A Czech beer with an IPA-style hop character."
+  },
+  {
+   "sheet_id": 124,
+   "name": "60 Minute",
+   "brewery": "Dogfish Head Craft Brewery",
+   "style": "IPA",
+   "abv": 6.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Dogfish Head was founded by Sam Calagione in Delaware in 1995. 60 Minute gets hops added continuously for 60 minutes of the boil."
+  },
+  {
+   "sheet_id": 125,
+   "name": "90 Minute",
+   "brewery": "Dogfish Head Craft Brewery",
+   "style": "Double IPA",
+   "abv": 9.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Dogfish Head's imperial IPA, with hops added continuously for 90 minutes of the boil."
+  },
+  {
+   "sheet_id": 126,
+   "name": "SeaQuench",
+   "brewery": "Dogfish Head Craft Brewery",
+   "style": "Gose",
+   "abv": 4.9,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A tart session sour from Dogfish Head brewed with lime and sea salt."
+  },
+  {
+   "sheet_id": 127,
+   "name": "Slightly Mighty",
+   "brewery": "Dogfish Head Craft Brewery",
+   "style": "Session IPA",
+   "abv": 4.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A low-calorie IPA from Dogfish Head in Delaware."
+  },
+  {
+   "sheet_id": 128,
+   "name": "Carlsberg",
+   "brewery": "Carlsberg",
+   "style": "Euro Pale Lager",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Founded in Copenhagen in 1847 by J.C. Jacobsen. In 1883 the Carlsberg Laboratory isolated the pure lager yeast that most of the world's lagers now use."
+  },
+  {
+   "sheet_id": 129,
+   "name": "Newcastle Brown Ale",
+   "brewery": "Newcastle",
+   "style": "British Brown Ale",
+   "abv": 4.7,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "First brewed in Newcastle, England, in 1927 by Colonel Jim Porter."
+  },
+  {
+   "sheet_id": 130,
+   "name": "Old Speckled Hen",
+   "brewery": "Greene King",
+   "style": "English Pale Ale",
+   "abv": 5.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Created in 1979 for the 50th anniversary of the MG car factory in Abingdon, England, and named after a speckled MG car."
+  },
+  {
+   "sheet_id": 131,
+   "name": "Robinsons Trooper",
+   "brewery": "Robinsons Brewery",
+   "style": "British IPA",
+   "abv": 6.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "A British ale created with the heavy metal band Iron Maiden and named after their song \"The Trooper.\""
+  },
+  {
+   "sheet_id": 132,
+   "name": "Organic Perry Cider",
+   "brewery": "Samuel Smith Old Brewery",
+   "style": "Semi-Sweet Cider",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "An organic perry (pear cider) from Samuel Smith's in Tadcaster, Yorkshire's oldest brewery, founded in 1758."
+  },
+  {
+   "sheet_id": 133,
+   "name": "Apricot Ale",
+   "brewery": "Samuel Smith Old Brewery",
+   "style": "Fruit Beer",
+   "abv": 5.1,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Samuel Smith's Old Brewery in Tadcaster dates to 1758, making it Yorkshire's oldest brewery. Its apricot ale is a light, fruity ale."
+  },
+  {
+   "sheet_id": 134,
+   "name": "Nut Brown Ale",
+   "brewery": "Samuel Smith Old Brewery",
+   "style": "British Brown Ale",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Samuel Smith's Old Brewery in Tadcaster dates to 1758, making it Yorkshire's oldest brewery. Its nut brown ale is fermented in traditional stone \"Yorkshire squares.\""
+  },
+  {
+   "sheet_id": 135,
+   "name": "Oatmeal Stout",
+   "brewery": "Samuel Smith Old Brewery",
+   "style": "Oatmeal Stout",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Samuel Smith's Old Brewery in Tadcaster dates to 1758, making it Yorkshire's oldest brewery. Its oatmeal stout is silky and smooth."
+  },
+  {
+   "sheet_id": 136,
+   "name": "Organic Cherry",
+   "brewery": "Samuel Smith Old Brewery",
+   "style": "Fruit Beer",
+   "abv": 5.1,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "18.7oz",
+   "history": "Samuel Smith's Old Brewery in Tadcaster dates to 1758, making it Yorkshire's oldest brewery. Its organic cherry ale is light and fruity."
+  },
+  {
+   "sheet_id": 137,
+   "name": "Organic Chocolate",
+   "brewery": "Samuel Smith Old Brewery",
+   "style": "English Stout",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Samuel Smith's Old Brewery in Tadcaster dates to 1758, making it Yorkshire's oldest brewery. Its organic chocolate stout is brewed with cocoa."
+  },
+  {
+   "sheet_id": 138,
+   "name": "Organic Raspberry",
+   "brewery": "Samuel Smith Old Brewery",
+   "style": "Fruit Beer",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "18.7oz",
+   "history": "Samuel Smith's Old Brewery in Tadcaster dates to 1758, making it Yorkshire's oldest brewery. Its organic raspberry ale is light and fruity."
+  },
+  {
+   "sheet_id": 139,
+   "name": "Organic Strawberry",
+   "brewery": "Samuel Smith Old Brewery",
+   "style": "Fruit Beer",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "18.7oz",
+   "history": "Samuel Smith's Old Brewery in Tadcaster dates to 1758, making it Yorkshire's oldest brewery. Its organic strawberry ale is light and fruity."
+  },
+  {
+   "sheet_id": 140,
+   "name": "Pure Brewed Lager",
+   "brewery": "Samuel Smith Old Brewery",
+   "style": "Euro Pale Lager",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Samuel Smith's Old Brewery in Tadcaster dates to 1758, making it Yorkshire's oldest brewery. Its pure brewed lager is crisp and clean."
+  },
+  {
+   "sheet_id": 141,
+   "name": "Taddy Porter",
+   "brewery": "Samuel Smith Old Brewery",
+   "style": "English Porter",
+   "abv": 3.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Named after Tadcaster, the Yorkshire town where Samuel Smith's has brewed since 1758. A smooth, dark English porter."
+  },
+  {
+   "sheet_id": 142,
+   "name": "Strongbow Original Dry",
+   "brewery": "Strongbow",
+   "style": "Dry Cider",
+   "abv": 5.3,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "Named after Richard \"Strongbow\" de Clare, a Norman knight famous for his archery. Strongbow cider has been made in England since 1960."
+  },
+  {
+   "sheet_id": 143,
+   "name": "Wexford Irish Creme Style Ale",
+   "brewery": "Greene King",
+   "style": "Cream Ale",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "14.9oz",
+   "history": "A smooth cream ale brewed in the Irish style."
+  },
+  {
+   "sheet_id": 144,
+   "name": "Youngs Double Chocolate Stout",
+   "brewery": "Young's",
+   "style": "English Stout",
+   "abv": 5.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "An English stout brewed with real chocolate for a rich, dessert-like flavor."
+  },
+  {
+   "sheet_id": 145,
+   "name": "Habesha",
+   "brewery": "Habesha Breweries",
+   "style": "Euro Pale Lager",
+   "abv": 4.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "An Ethiopian lager. \"Habesha\" is a name Ethiopians and Eritreans use for themselves."
+  },
+  {
+   "sheet_id": 146,
+   "name": "Jai Alai",
+   "brewery": "Cigar City Brewing",
+   "style": "IPA",
+   "abv": 7.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Named after the fast-paced sport once played in Tampa's jai alai fronton. Cigar City Brewing's flagship IPA."
+  },
+  {
+   "sheet_id": 147,
+   "name": "Maduro Brown",
+   "brewery": "Cigar City Brewing",
+   "style": "American Brown Ale",
+   "abv": 5.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Named after the dark maduro wrapper leaf used on cigars, a nod to Tampa's cigar-making history. A smooth brown ale from Cigar City Brewing."
+  },
+  {
+   "sheet_id": 148,
+   "name": "Kronenbourg 1664",
+   "brewery": "Kronenbourg",
+   "style": "Witbier",
+   "abv": 5.9,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Kronenbourg was founded in Strasbourg, France, in 1664, and this crisp, premium lager is named for that year."
+  },
+  {
+   "sheet_id": 149,
+   "name": "Kronenbourg Blanc",
+   "brewery": "Kronenbourg",
+   "style": "Euro Pale Lager",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "A Belgian-style wheat beer from Kronenbourg of Strasbourg, France, brewed with citrus and coriander."
+  },
+  {
+   "sheet_id": 150,
+   "name": "Ayinger Altbairisch Dunkel",
+   "brewery": "Brauerei Aying",
+   "style": "Munich Dunkel Lager",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "From the village of Aying, south of Munich, where Brauerei Aying has brewed since 1878. A dark, malty Munich-style lager."
+  },
+  {
+   "sheet_id": 151,
+   "name": "Ayinger Brau-Weiss",
+   "brewery": "Brauerei Aying",
+   "style": "Hefeweizen",
+   "abv": 5.1,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "A Bavarian hefeweizen from the village of Aying, south of Munich, with classic banana and clove notes."
+  },
+  {
+   "sheet_id": 152,
+   "name": "Ayinger Celebrator",
+   "brewery": "Brauerei Aying",
+   "style": "Doppelbock",
+   "abv": 6.7,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "A dark Bavarian doppelbock from the village of Aying, south of Munich. Look for the little plastic goat hanging on the bottle."
+  },
+  {
+   "sheet_id": 153,
+   "name": "Ayinger Jahrhundert",
+   "brewery": "Brauerei Aying",
+   "style": "Munich Helles Lager",
+   "abv": 5.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "A golden Munich-style lager from the village of Aying, south of Munich."
+  },
+  {
+   "sheet_id": 154,
+   "name": "Ayinger UR-Weiss",
+   "brewery": "Brauerei Aying",
+   "style": "Dunkelweizen",
+   "abv": 5.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "A dark wheat beer from Brauerei Aying, south of Munich, with banana, clove and caramel notes."
+  },
+  {
+   "sheet_id": 155,
+   "name": "Becks",
+   "brewery": "Brauerei Beck",
+   "style": "German Pilsner",
+   "abv": 4.9,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Founded in Bremen, Germany, in 1873. A crisp German pilsner."
+  },
+  {
+   "sheet_id": 156,
+   "name": "Bitburger",
+   "brewery": "Bitburger Brauerei",
+   "style": "German Pilsner",
+   "abv": 4.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Brewed in Bitburg, in Germany's Eifel region, since 1817. Germans order it with the slogan \"Bitte ein Bit\" (\"A Bit, please\")."
+  },
+  {
+   "sheet_id": 157,
+   "name": "Fruh",
+   "brewery": "Colner Hofbrau Fruh",
+   "style": "Kolsch",
+   "abv": 4.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "Früh has brewed kölsch, Cologne's own crisp golden ale, near Cologne Cathedral since 1904."
+  },
+  {
+   "sheet_id": 158,
+   "name": "Goller",
+   "brewery": "Brauerei Goller",
+   "style": "Lager",
+   "abv": 4.9,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "20oz",
+   "history": "A golden German lager from Brauerei Goller."
+  },
+  {
+   "sheet_id": 159,
+   "name": "Hacker Pschorr",
+   "brewery": "Hacker-Pschorr",
+   "style": "Hefeweizen",
+   "abv": 5.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Hacker-Pschorr traces its roots to 1417 in Munich and is one of the six breweries allowed to pour at Oktoberfest. A Bavarian wheat beer."
+  },
+  {
+   "sheet_id": 160,
+   "name": "Hofbrau Dunkel",
+   "brewery": "Hofbrau Munchen",
+   "style": "Munich Dunkel Lager",
+   "abv": 5.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Hofbräu München was founded in 1589 by Duke Wilhelm V of Bavaria. This is its dark, malty Munich lager."
+  },
+  {
+   "sheet_id": 161,
+   "name": "Hofbrau Hefeweizen",
+   "brewery": "Hofbrau Munchen",
+   "style": "Hefeweizen",
+   "abv": 5.1,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "A Bavarian wheat beer from Hofbräu München, the former royal court brewery founded in 1589."
+  },
+  {
+   "sheet_id": 162,
+   "name": "Hofbrau Original",
+   "brewery": "Hofbrau Munchen",
+   "style": "Munich Helles Lager",
+   "abv": 5.1,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "The golden lager poured at Munich's famous Hofbräuhaus. Hofbräu was founded in 1589 as the royal court brewery."
+  },
+  {
+   "sheet_id": 163,
+   "name": "Hofbrau Oktoberfest",
+   "brewery": "Hofbrau Munchen",
+   "style": "Marzen",
+   "abv": 5.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Hofbräu's Oktoberfest beer, brewed for the world's largest beer festival in Munich."
+  },
+  {
+   "sheet_id": 164,
+   "name": "Paulaner Hefe-Weizen",
+   "brewery": "Paulaner Brauerei",
+   "style": "Hefeweizen",
+   "abv": 5.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "Paulaner, founded by Munich friars in 1634, brews this cloudy Bavarian wheat beer with banana and clove notes from its yeast."
+  },
+  {
+   "sheet_id": 165,
+   "name": "Paulaner Oktoberfest-Marzen",
+   "brewery": "Paulaner Brauerei",
+   "style": "Marzen",
+   "abv": 5.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Paulaner's Oktoberfest märzen: amber, malty and toasty, from one of the six Munich breweries allowed to pour at Oktoberfest."
+  },
+  {
+   "sheet_id": 166,
+   "name": "Paulaner Municher",
+   "brewery": "Paulaner Brauerei",
+   "style": "Munich Helles Lager",
+   "abv": 4.9,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Paulaner was founded by Minim friars in Munich in 1634. This is its classic golden Munich lager."
+  },
+  {
+   "sheet_id": 167,
+   "name": "Paulaner Salvator",
+   "brewery": "Paulaner Brauerei",
+   "style": "Doppelbock",
+   "abv": 7.9,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "The original doppelbock. Paulaner's friars brewed it as \"liquid bread\" to get through Lenten fasting."
+  },
+  {
+   "sheet_id": 168,
+   "name": "Reissdorf Kolsch",
+   "brewery": "Brauerei Heinrich Reissdorf",
+   "style": "Kolsch",
+   "abv": 4.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Brewed in Cologne, Germany, since 1894. A crisp kölsch, Cologne's own golden ale."
+  },
+  {
+   "sheet_id": 169,
+   "name": "Schofferhofer Grapefruit",
+   "brewery": "Schofferhofer",
+   "style": "Fruit Beer",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A German hefeweizen mixed with grapefruit juice for a light, refreshing drink."
+  },
+  {
+   "sheet_id": 170,
+   "name": "Schofferhofer Pineapple",
+   "brewery": "Schofferhofer",
+   "style": "Fruit Beer",
+   "abv": 4.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A German hefeweizen mixed with pineapple juice for a light, tropical drink."
+  },
+  {
+   "sheet_id": 171,
+   "name": "Warsteiner Dunkel",
+   "brewery": "Warsteiner",
+   "style": "Munich Dunkel Lager",
+   "abv": 4.9,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "A dark German lager from Warsteiner, a family-owned brewery in Warstein since 1753."
+  },
+  {
+   "sheet_id": 172,
+   "name": "Warsteiner Pilsner",
+   "brewery": "Warsteiner",
+   "style": "German Pilsner",
+   "abv": 4.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "A crisp German pilsner from Warsteiner, a family-owned brewery in Warstein since 1753."
+  },
+  {
+   "sheet_id": 173,
+   "name": "Weihenstephaner Dunkel",
+   "brewery": "Bayerische Staatsbrauerei Weihenstephan",
+   "style": "Dunkelweizen",
+   "abv": 5.3,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "Weihenstephan traces its brewing back to a Benedictine monastery in 1040 and calls itself the world's oldest existing brewery. A dark wheat beer with banana and caramel notes."
+  },
+  {
+   "sheet_id": 174,
+   "name": "Weihenstephaner Hefe Weissbier",
+   "brewery": "Bayerische Staatsbrauerei Weihenstephan",
+   "style": "Hefeweizen",
+   "abv": 5.4,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "Weihenstephan traces its brewing back to a Benedictine monastery in 1040 and calls itself the world's oldest existing brewery. Its hefeweissbier is a cloudy wheat beer with banana and clove notes."
+  },
+  {
+   "sheet_id": 175,
+   "name": "Weihenstephaner Korbinian",
+   "brewery": "Bayerische Staatsbrauerei Weihenstephan",
+   "style": "Doppelbock",
+   "abv": 7.4,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "Weihenstephan traces its brewing back to a Benedictine monastery in 1040 and calls itself the world's oldest existing brewery. Korbinian is a dark doppelbock named for Saint Korbinian, the patron saint of Freising."
+  },
+  {
+   "sheet_id": 176,
+   "name": "Weihenstephaner Kristal Weissbier",
+   "brewery": "Bayerische Staatsbrauerei Weihenstephan",
+   "style": "Kristalweizen",
+   "abv": 5.4,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Weihenstephan traces its brewing back to a Benedictine monastery in 1040 and calls itself the world's oldest existing brewery. Kristall is a filtered, crystal-clear wheat beer."
+  },
+  {
+   "sheet_id": 177,
+   "name": "Weihenstephaner Pilsner",
+   "brewery": "Bayerische Staatsbrauerei Weihenstephan",
+   "style": "German Pilsner",
+   "abv": 5.1,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "Weihenstephan traces its brewing back to a Benedictine monastery in 1040 and calls itself the world's oldest existing brewery. A crisp German pilsner."
+  },
+  {
+   "sheet_id": 178,
+   "name": "Weihenstephaner Vitus",
+   "brewery": "Bayerische Staatsbrauerei Weihenstephan",
+   "style": "Weizenbock",
+   "abv": 7.7,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "Weihenstephan traces its brewing back to a Benedictine monastery in 1040 and calls itself the world's oldest existing brewery. Vitus is a strong golden weizenbock named after Saint Vitus."
+  },
+  {
+   "sheet_id": 179,
+   "name": "Weihenstephener Original",
+   "brewery": "Bayerische Staatsbrauerei Weihenstephan",
+   "style": "Munich Helles Lager",
+   "abv": 5.1,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "Weihenstephan traces its brewing back to a Benedictine monastery in 1040 and calls itself the world's oldest existing brewery. A golden Bavarian lager."
+  },
+  {
+   "sheet_id": 180,
+   "name": "Mythos",
+   "brewery": "Mythos Brewery",
+   "style": "Lager",
+   "abv": 4.7,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "A crisp Greek lager, made to pair with Mediterranean food."
+  },
+  {
+   "sheet_id": 181,
+   "name": "Big Wave",
+   "brewery": "Kona Brewing Co.",
+   "style": "Blonde Ale",
+   "abv": 4.4,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A light golden ale from Kona Brewing, founded in Kailua-Kona, Hawaii, in 1994."
+  },
+  {
+   "sheet_id": 182,
+   "name": "Longboard",
+   "brewery": "Kona Brewing Co.",
+   "style": "Lager",
+   "abv": 4.6,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A crisp island lager from Kona Brewing, founded in Kailua-Kona, Hawaii, in 1994."
+  },
+  {
+   "sheet_id": 183,
+   "name": "Pickle Sour",
+   "brewery": "Destihl Brewery",
+   "style": "Fruit/Vegetable Beer",
+   "abv": 5.3,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A tart sour brewed with pickle flavors, from Destihl Brewery in Bloomington-Normal, Illinois."
+  },
+  {
+   "sheet_id": 184,
+   "name": "Sour (rotating)",
+   "brewery": "Destihl Brewery",
+   "style": "American Wild Ale",
+   "abv": 6.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A rotating wild sour from Destihl Brewery in Bloomington-Normal, Illinois, known for its sour beer series."
+  },
+  {
+   "sheet_id": 185,
+   "name": "312",
+   "brewery": "Goose Island Beer Co.",
+   "style": "American Wheat Ale",
+   "abv": 4.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Named after Chicago's original 312 area code. Goose Island opened in Chicago in 1988."
+  },
+  {
+   "sheet_id": 186,
+   "name": "IPA",
+   "brewery": "Goose Island Beer Co.",
+   "style": "IPA",
+   "abv": 6.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Goose Island's English-style IPA, from the Chicago brewery founded in 1988."
+  },
+  {
+   "sheet_id": 187,
+   "name": "Matilda",
+   "brewery": "Goose Island Beer Co.",
+   "style": "Belgian Strong Pale Ale",
+   "abv": 7.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A Belgian-style strong pale ale from Goose Island in Chicago, named for Countess Mathilde of the Orval legend."
+  },
+  {
+   "sheet_id": 188,
+   "name": "Neon Bear Hug",
+   "brewery": "Goose Island Beer Co.",
+   "style": "IPA",
+   "abv": 7.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A hazy IPA from Goose Island in Chicago."
+  },
+  {
+   "sheet_id": 189,
+   "name": "Sofie",
+   "brewery": "Goose Island Beer Co.",
+   "style": "Saison",
+   "abv": 8.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A Belgian-style farmhouse ale from Goose Island in Chicago, partly aged in wine barrels with orange peel."
+  },
+  {
+   "sheet_id": 190,
+   "name": "Son of Juice",
+   "brewery": "Maplewood Brewery",
+   "style": "IPA",
+   "abv": 6.3,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A juicy IPA from Maplewood Brewery in Chicago."
+  },
+  {
+   "sheet_id": 191,
+   "name": "Fat Pug",
+   "brewery": "Maplewood Brewery",
+   "style": "Milk Stout",
+   "abv": 5.9,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A milk stout from Maplewood Brewery in Chicago. Milk sugar gives it a sweet, creamy body."
+  },
+  {
+   "sheet_id": 192,
+   "name": "Pulaski Pils",
+   "brewery": "Maplewood Brewery",
+   "style": "German Pilsner",
+   "abv": 5.1,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A German-style pilsner from Maplewood Brewery in Chicago."
+  },
+  {
+   "sheet_id": 193,
+   "name": "Apex Predator",
+   "brewery": "Off Color Brewing",
+   "style": "Saison",
+   "abv": 6.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A dry, crisp farmhouse ale from Off Color Brewing in Chicago."
+  },
+  {
+   "sheet_id": 194,
+   "name": "Beer For Tacos",
+   "brewery": "Off Color Brewing",
+   "style": "Gose",
+   "abv": 4.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A tart, salty gose from Off Color Brewing in Chicago, made to pair with tacos."
+  },
+  {
+   "sheet_id": 195,
+   "name": "Citrus Wheat",
+   "brewery": "Old Bakery Beer Co.",
+   "style": "Fruited Wheat Ale",
+   "abv": 6.3,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A citrus wheat ale from Old Bakery Beer Co. in Alton, Illinois, a brewery set in an old bakery building."
+  },
+  {
+   "sheet_id": 196,
+   "name": "Blueberry Wheat",
+   "brewery": "Old Bakery Beer Co.",
+   "style": "Fruited Wheat Ale",
+   "abv": 5.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A blueberry wheat ale from Old Bakery Beer Co. in Alton, Illinois, a brewery set in an old bakery building."
+  },
+  {
+   "sheet_id": 197,
+   "name": "King Sue",
+   "brewery": "Toppling Goliath Brewing Co.",
+   "style": "Hazy IPA",
+   "abv": 7.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "The big imperial version of Toppling Goliath's famous Pseudo Sue, from Decorah, Iowa."
+  },
+  {
+   "sheet_id": 198,
+   "name": "Pseudo Sue",
+   "brewery": "Toppling Goliath Brewing Co.",
+   "style": "American Pale Ale",
+   "abv": 5.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "Named after Sue, the famous T. rex skeleton. A single-hop pale ale from Toppling Goliath in Decorah, Iowa."
+  },
+  {
+   "sheet_id": 199,
+   "name": "Guinness",
+   "brewery": "Guinness",
+   "style": "Irish Stout",
+   "abv": 4.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "Arthur Guinness signed a 9,000-year lease on the St. James's Gate brewery in Dublin in 1759. The nitrogen pour behind its famous creamy head arrived in the 1950s."
+  },
+  {
+   "sheet_id": 200,
+   "name": "Harp",
+   "brewery": "Harp",
+   "style": "Lager",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "An Irish lager first brewed by Guinness in Dundalk, Ireland, in 1960."
+  },
+  {
+   "sheet_id": 201,
+   "name": "Magners Original Cider",
+   "brewery": "Magners",
+   "style": "Cider",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "22oz",
+   "history": "An Irish cider from Clonmel, in County Tipperary."
+  },
+  {
+   "sheet_id": 202,
+   "name": "Murphys Stout",
+   "brewery": "Murphy's Brewery",
+   "style": "Stout",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16.9oz",
+   "history": "A smooth Irish dry stout from Cork, where Murphy's has brewed since 1856."
+  },
+  {
+   "sheet_id": 203,
+   "name": "Smithwick's",
+   "brewery": "Smithwick's",
+   "style": "Amber/Red Ale",
+   "abv": 4.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Smithwick's traces its roots to Kilkenny, Ireland, in 1710. A smooth Irish red ale."
+  },
+  {
+   "sheet_id": 204,
+   "name": "Birra Moretti",
+   "brewery": "Birra Moretti",
+   "style": "Euro Pale Lager",
+   "abv": 4.6,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Birra Moretti was founded in Udine, Italy, in 1859. Look for the man with the mustache on the label."
+  },
+  {
+   "sheet_id": 205,
+   "name": "Menabrea",
+   "brewery": "Birrificio Menabrea",
+   "style": "Euro Pale Lager",
+   "abv": 4.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "From Biella, Italy, where Menabrea has brewed since 1846, making it one of Italy's oldest working breweries."
+  },
+  {
+   "sheet_id": 206,
+   "name": "Peroni",
+   "brewery": "Birra Peroni",
+   "style": "Euro Pale Lager",
+   "abv": 4.7,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Peroni was founded in Vigevano, Italy, in 1846 and later moved to Rome."
+  },
+  {
+   "sheet_id": 207,
+   "name": "Red Stripe",
+   "brewery": "Desnoes & Geddes",
+   "style": "American Adjunct Lager",
+   "abv": 4.7,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "First brewed in Kingston, Jamaica, in 1928. Known for its short, stubby bottle."
+  },
+  {
+   "sheet_id": 208,
+   "name": "Asahi",
+   "brewery": "Asahi Breweries",
+   "style": "Euro Pale Lager",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Asahi Super Dry launched in Japan in 1987 and created a new \"karakuchi\" (dry, crisp) style of lager."
+  },
+  {
+   "sheet_id": 209,
+   "name": "Sapporo Premium",
+   "brewery": "Sapporo Breweries",
+   "style": "Euro Pale Lager",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "22oz",
+   "history": "Sapporo traces its roots to 1876, making it Japan's oldest beer brand."
+  },
+  {
+   "sheet_id": 210,
+   "name": "Amber",
+   "brewery": "Abita Brewing Co.",
+   "style": "Amber/Red Ale",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Abita was founded in 1986 in Abita Springs, Louisiana, with water from local artesian wells. A smooth amber."
+  },
+  {
+   "sheet_id": 211,
+   "name": "Purple Haze",
+   "brewery": "Abita Brewing Co.",
+   "style": "Fruit Beer",
+   "abv": 4.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A lager brewed with raspberries from Abita Brewing in Abita Springs, Louisiana."
+  },
+  {
+   "sheet_id": 212,
+   "name": "Blueberry Wheat",
+   "brewery": "Sea Dog Brewing Co.",
+   "style": "Fruited Wheat Ale",
+   "abv": 4.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A blueberry wheat ale from Sea Dog Brewing Co. in Maine."
+  },
+  {
+   "sheet_id": 213,
+   "name": "Corona Extra",
+   "brewery": "Grupo Modelo",
+   "style": "American Adjunct Lager",
+   "abv": 4.6,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "First brewed in Mexico City in 1925. Usually served with a lime."
+  },
+  {
+   "sheet_id": 214,
+   "name": "Dos Equis Special Lager",
+   "brewery": "Cerveceria Cuauhtemoc Moctezuma",
+   "style": "American Adjunct Lager",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Dos Equis means \"two X's.\" German-born brewer Wilhelm Hasse first brewed it in Mexico in 1897 to celebrate the coming 20th century."
+  },
+  {
+   "sheet_id": 215,
+   "name": "Modelo Especial",
+   "brewery": "Grupo Modelo",
+   "style": "American Adjunct Lager",
+   "abv": 4.4,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "First brewed in Mexico City in 1925 by Grupo Modelo."
+  },
+  {
+   "sheet_id": 216,
+   "name": "Negra Modelo",
+   "brewery": "Grupo Modelo",
+   "style": "Vienna Lager",
+   "abv": 5.4,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A dark, Vienna-style lager brought to Mexico by Austrian brewers in the 1800s."
+  },
+  {
+   "sheet_id": 217,
+   "name": "Pacifico",
+   "brewery": "Grupo Modelo",
+   "style": "American Adjunct Lager",
+   "abv": 4.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "First brewed in the port city of Mazatlán, Mexico, in 1900."
+  },
+  {
+   "sheet_id": 218,
+   "name": "Sol",
+   "brewery": "Cerveceria Cuauhtemoc Moctezuma",
+   "style": "American Adjunct Lager",
+   "abv": 4.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A light Mexican lager first brewed in 1899. \"Sol\" means sun."
+  },
+  {
+   "sheet_id": 219,
+   "name": "Tecate",
+   "brewery": "Cerveceria Cuauhtemoc Moctezuma",
+   "style": "American Adjunct Lager",
+   "abv": 4.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "First brewed in Tecate, Baja California, Mexico, in 1944."
+  },
+  {
+   "sheet_id": 220,
+   "name": "Light Hearted",
+   "brewery": "Bell's Brewery",
+   "style": "Session IPA",
+   "abv": 3.7,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A light, low-alcohol IPA from Bell's Brewery in Kalamazoo, Michigan, founded by Larry Bell in 1985."
+  },
+  {
+   "sheet_id": 221,
+   "name": "Eclipse (Fall/Winter)",
+   "brewery": "Bell's Brewery",
+   "style": "Wheat Ale",
+   "abv": 4.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A fall and winter wheat ale from Bell's Brewery in Kalamazoo, Michigan."
+  },
+  {
+   "sheet_id": 222,
+   "name": "Two Hearted",
+   "brewery": "Bell's Brewery",
+   "style": "IPA",
+   "abv": 7.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Brewed with only Centennial hops and named for the Two Hearted River in Michigan's Upper Peninsula. From Bell's Brewery in Kalamazoo."
+  },
+  {
+   "sheet_id": 223,
+   "name": "Oberon (Spring/Summer)",
+   "brewery": "Bell's Brewery",
+   "style": "Wheat Ale",
+   "abv": 5.8,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Bell's summer wheat ale from Kalamazoo, Michigan, named after the fairy king from Shakespeare's \"A Midsummer Night's Dream.\""
+  },
+  {
+   "sheet_id": 224,
+   "name": "Dragon's Milk",
+   "brewery": "New Holland Brewing",
+   "style": "Imperial Stout",
+   "abv": 10.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A bourbon barrel-aged stout from New Holland Brewing in Holland, Michigan: rich, with vanilla and roast notes."
+  },
+  {
+   "sheet_id": 225,
+   "name": "Amstel Light",
+   "brewery": "Amstel",
+   "style": "American Light Lager",
+   "abv": 3.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Amstel was founded in Amsterdam in 1870 and named after the Amstel River. A light lager."
+  },
+  {
+   "sheet_id": 226,
+   "name": "Grolsch",
+   "brewery": "Grolsch",
+   "style": "Euro Pale Lager",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "15.2oz",
+   "history": "Grolsch traces its roots to 1615 in Groenlo, Netherlands, and is known for its swing-top bottle."
+  },
+  {
+   "sheet_id": 227,
+   "name": "Heineken",
+   "brewery": "Heineken",
+   "style": "Euro Pale Lager",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Gerard Adriaan Heineken bought a brewery in Amsterdam in 1864. A crisp Dutch lager."
+  },
+  {
+   "sheet_id": 228,
+   "name": "Heineken 0.0",
+   "brewery": "Heineken",
+   "style": "Lager",
+   "abv": 0.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "Heineken's non-alcoholic lager."
+  },
+  {
+   "sheet_id": 229,
+   "name": "Heineken Light",
+   "brewery": "Heineken",
+   "style": "American Light Lager",
+   "abv": 3.3,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "A lighter version of Heineken's crisp Dutch lager."
+  },
+  {
+   "sheet_id": 230,
+   "name": "Brooklyn Lager",
+   "brewery": "Brooklyn Brewery",
+   "style": "Vienna Lager",
+   "abv": 5.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Brooklyn Brewery opened in 1988 to bring brewing back to Brooklyn. Its logo was designed by Milton Glaser, who also created \"I ♥ NY.\""
+  },
+  {
+   "sheet_id": 231,
+   "name": "Tona",
+   "brewery": "Compania Cervecera de Nicaragua",
+   "style": "American Adjunct Lager",
+   "abv": 4.6,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A light, crisp lager and one of Nicaragua's best-known beers."
+  },
+  {
+   "sheet_id": 232,
+   "name": "Crisp Apple",
+   "brewery": "Angry Orchard",
+   "style": "Cider",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "A crisp, sweet hard cider from Angry Orchard, made by the Boston Beer Company."
+  },
+  {
+   "sheet_id": 233,
+   "name": "Peach Mango",
+   "brewery": "Angry Orchard",
+   "style": "Cider",
+   "abv": 5.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A peach and mango hard cider from Angry Orchard, made by the Boston Beer Company."
+  },
+  {
+   "sheet_id": 234,
+   "name": "Bomb! (limited)",
+   "brewery": "Prairie Artisan Ales",
+   "style": "Imperial Stout",
+   "abv": 13.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A huge imperial stout from Prairie Artisan Ales in Oklahoma, aged on espresso beans, chocolate, vanilla and ancho chile peppers."
+  },
+  {
+   "sheet_id": 235,
+   "name": "Vape Tricks",
+   "brewery": "Prairie Artisan Ales",
+   "style": "Wild/Sour",
+   "abv": 5.9,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A fruited sour ale from Prairie Artisan Ales in Oklahoma."
+  },
+  {
+   "sheet_id": 236,
+   "name": "Black Butte",
+   "brewery": "Deschutes Brewery",
+   "style": "American Porter",
+   "abv": 5.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Named after Black Butte, a mountain near Deschutes Brewery in Bend, Oregon, which opened in 1988."
+  },
+  {
+   "sheet_id": 237,
+   "name": "Fresh Squeezed",
+   "brewery": "Deschutes Brewery",
+   "style": "IPA",
+   "abv": 5.6,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A citrusy IPA from Deschutes Brewery in Bend, Oregon."
+  },
+  {
+   "sheet_id": 238,
+   "name": "Dead Guy",
+   "brewery": "Rogue Ales",
+   "style": "Maibock",
+   "abv": 6.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Rogue first brewed Dead Guy for a Day of the Dead party in Portland, Oregon. A strong, malty maibock-style ale."
+  },
+  {
+   "sheet_id": 239,
+   "name": "Hazelnut Brown Nectar",
+   "brewery": "Rogue Ales",
+   "style": "American Brown Ale",
+   "abv": 6.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A nutty brown ale brewed with hazelnuts from Rogue Ales in Newport, Oregon."
+  },
+  {
+   "sheet_id": 240,
+   "name": "Belhaven",
+   "brewery": "Belhaven Brewery",
+   "style": "Scottish Export Ale",
+   "abv": 6.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "16oz",
+   "history": "From Belhaven Brewery in Dunbar, Scotland, founded in 1719. A smooth, malty Scottish ale."
+  },
+  {
+   "sheet_id": 241,
+   "name": "SkullSplitter",
+   "brewery": "Orkney Brewery",
+   "style": "Scotch Ale",
+   "abv": 8.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "11.2oz",
+   "history": "From the Orkney Islands of Scotland. Named after Thorfinn \"Skull Splitter\" Einarsson, a Viking earl of Orkney."
+  },
+  {
+   "sheet_id": 242,
+   "name": "Estrella Damm",
+   "brewery": "Damm",
+   "style": "Euro Pale Lager",
+   "abv": 5.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Estrella Damm was first brewed in Barcelona, Spain, in 1876 by August Kuentzmann Damm."
+  },
+  {
+   "sheet_id": 243,
+   "name": "Estrella Daura",
+   "brewery": "Damm",
+   "style": "Lager",
+   "abv": 5.4,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A gluten-reduced lager from Damm of Barcelona, Spain."
+  },
+  {
+   "sheet_id": 244,
+   "name": "Austin Cider (Rotating)",
+   "brewery": "Austin Eastciders",
+   "style": "Cider",
+   "abv": 5.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A rotating hard cider from Austin Eastciders in Austin, Texas."
+  },
+  {
+   "sheet_id": 245,
+   "name": "Shiner Bock",
+   "brewery": "Spoetzl Brewery",
+   "style": "Dark Lager",
+   "abv": 4.4,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Brewed in the small town of Shiner, Texas, at the Spoetzl Brewery, founded in 1909 by Bavarian brewer Kosmos Spoetzl."
+  },
+  {
+   "sheet_id": 246,
+   "name": "Lime Pilsner",
+   "brewery": "Uinta Brewing",
+   "style": "Lager",
+   "abv": 4.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A light lime pilsner from Uinta Brewing in Salt Lake City, Utah."
+  },
+  {
+   "sheet_id": 247,
+   "name": "Amber",
+   "brewery": "Woodchuck Hard Cider",
+   "style": "Cider",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "An amber hard cider from Woodchuck Hard Cider in Vermont."
+  },
+  {
+   "sheet_id": 248,
+   "name": "Pearsecco",
+   "brewery": "Woodchuck Hard Cider",
+   "style": "Cider",
+   "abv": 6.3,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A sparkling pear cider from Woodchuck Hard Cider in Vermont."
+  },
+  {
+   "sheet_id": 249,
+   "name": "Space Dust",
+   "brewery": "Elysian Brewing Co.",
+   "style": "Double IPA",
+   "abv": 8.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A big, hoppy imperial IPA from Elysian Brewing in Seattle, Washington."
+  },
+  {
+   "sheet_id": 250,
+   "name": "Berryweiss",
+   "brewery": "Leinenkugel's",
+   "style": "Wheat Ale",
+   "abv": 4.2,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A wheat beer with berry flavors from Leinenkugel's in Chippewa Falls, Wisconsin, brewing since 1867."
+  },
+  {
+   "sheet_id": 251,
+   "name": "Honeyweiss",
+   "brewery": "Leinenkugel's",
+   "style": "Wheat Ale",
+   "abv": 5.0,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A wheat beer brewed with honey from Leinenkugel's in Chippewa Falls, Wisconsin, brewing since 1867."
+  },
+  {
+   "sheet_id": 252,
+   "name": "Pabst Blue Ribbon",
+   "brewery": "Pabst Brewing Co.",
+   "style": "American Adjunct Lager",
+   "abv": 4.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "Pabst traces its roots to 1844 in Milwaukee, Wisconsin. The \"blue ribbon\" goes back to the 1880s, when silk ribbons were tied around the bottles."
+  },
+  {
+   "sheet_id": 253,
+   "name": "Stag",
+   "brewery": "Pabst Brewing Co.",
+   "style": "American Adjunct Lager",
+   "abv": 4.5,
+   "serving_type": "bottle",
+   "tap_number": null,
+   "size": "12oz",
+   "history": "A classic American lager with roots in Belleville, Illinois, just across the river from St. Louis."
+  }
+ ]
+}

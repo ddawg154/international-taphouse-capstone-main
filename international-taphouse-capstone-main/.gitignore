@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+coverage/
+.DS_Store
+
+# Copies of files from before the website redesign (local only)
+frontend/_backup-before-redesign/
+
+# cloudflared downloaded by install-secure-links.command
+tools/

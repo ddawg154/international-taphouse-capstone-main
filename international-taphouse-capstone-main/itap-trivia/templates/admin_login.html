@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block page_title %}Host Login · iTAP Trivia{% endblock %}
+{% block content %}
+<div style="max-width:460px;margin:0 auto">
+  <div class="plank header-plank">Host <span class="amp">Only</span></div>
+  <div class="plank big">
+    <form method="post">
+      <label for="password">Admin password</label>
+      <input id="password" name="password" type="password" autofocus required>
+      {% if error %}<p class="error">{{ error }}</p>{% endif %}
+      <div class="mt"><button class="btn yellow block" type="submit">Unlock</button></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

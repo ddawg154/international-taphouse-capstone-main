@@ -1,0 +1,20 @@
+# Local development database only. Staging and production use a hosted PostgreSQL.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: itap
+      POSTGRES_PASSWORD: itap
+      POSTGRES_DB: itap_dev
+    ports:
+      - "5433:5432"
+    volumes:
+      - itap_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U itap -d itap_dev"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  itap_pgdata:

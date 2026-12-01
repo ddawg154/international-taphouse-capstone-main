@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iTAP CoMo — Drink Finder</title>
+<style>
+  :root {
+    --bg: #1b1f1c;
+    --bg-panel: #23281f;
+    --bg-row: #262b23;
+    --chalk: #f0ece1;
+    --chalk-dim: #d8d3c6;
+    --amber: #e0ac4f;
+    --amber-deep: #b5792a;
+    --line: #3a4234;
+    --warn: #d98368;
+    --warn-bg: #3a2620;
+    --radius: 14px;
+    --radius-pill: 999px;
+    --radius-sm: 10px;
+    --focus: #f0ece1;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #141813;
+    color: var(--chalk);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 20px 18px 60px; position: relative; z-index: 1; }
+
+  /* Taproom glow: seven soft "pendant lights" that each fade in and out and
+     sway a little on their own random timing. Only opacity and transform
+     animate (cheap on phones), and there's no blur filter anywhere, so it
+     renders the same everywhere. */
+  .ambient { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .ambient .vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 110% 60% at 50% 118%, rgba(0,0,0,0.6), transparent 62%);
+  }
+  .ambient .light {
+    position: absolute; top: -22%; height: 58vh; width: 62vw; max-width: 640px;
+    transform: translate(-50%, 0);
+    opacity: 0.6; transition: opacity 4s ease-in-out, transform 4s ease-in-out;
+    will-change: opacity, transform;
+    background: radial-gradient(ellipse at center, rgba(224,172,79,var(--a)), rgba(224,172,79,var(--b)) 48%, transparent 72%);
+  }
+  .ambient .l1 { left: 5%;  top: -20%; --a: 0.20; --b: 0.06; }
+  .ambient .l2 { left: 20%; top: -12%; --a: 0.18; --b: 0.05; }
+  .ambient .l3 { left: 36%; top: -24%; --a: 0.22; --b: 0.07; }
+  .ambient .l4 { left: 52%; top: -14%; --a: 0.20; --b: 0.06; }
+  .ambient .l5 { left: 67%; top: -22%; --a: 0.22; --b: 0.07; }
+  .ambient .l6 { left: 82%; top: -10%; --a: 0.18; --b: 0.05; }
+  .ambient .l7 { left: 96%; top: -18%; --a: 0.20; --b: 0.06; }
+  .ambient .grain {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* Focus visibility — required for keyboard users, never suppressed */
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+
+  header { text-align: left; margin-bottom: 22px; }
+  .kicker { color: #f6d28a; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  h1 {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    font-weight: 800;
+    font-size: 30px;
+    letter-spacing: -0.02em;
+    color: var(--chalk);
+    margin: 0 0 8px;
+    line-height: 1.2;
+  }
+  .sub { color: #e6e1d4; font-size: 15px; max-width: 46ch; }
+
+  .tabs {
+    display: flex; gap: 2px; margin: 20px 0 20px; position: relative;
+    background: var(--bg-panel); border-radius: var(--radius-pill); padding: 3px;
+  }
+  .tab-thumb {
+    position: absolute; top: 3px; bottom: 3px; left: 3px; width: 0;
+    background: var(--amber); border-radius: var(--radius-pill);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+    transition: left .32s cubic-bezier(.4,0,.2,1), width .32s cubic-bezier(.4,0,.2,1);
+    z-index: 0;
+  }
+  .tab {
+    flex: 1; position: relative; z-index: 1; background: none; border: none; color: var(--chalk-dim);
+    font-family: inherit; font-size: 14.5px; font-weight: 600;
+    padding: 10px 8px; cursor: pointer; border-radius: var(--radius-pill);
+    min-height: 40px;
+    transition: color .2s ease;
+  }
+  .tab[aria-selected="true"] { color: #201400; }
+  .tab:hover { color: var(--chalk); }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  fieldset.q {
+    margin: 0 0 20px; padding: 0; border: none;
+  }
+  fieldset.q legend {
+    font-size: 14.5px; font-weight: 600; color: var(--chalk); margin-bottom: 10px; padding: 0;
+    float: left; width: 100%;
+  }
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px;
+    clear: both;
+  }
+  .choice {
+    background: var(--bg-panel); border: 1px solid var(--line); color: var(--chalk-dim);
+    font-family: inherit; font-size: 14px; font-weight: 500; padding: 10px 16px; border-radius: var(--radius-pill);
+    cursor: pointer; min-height: 44px;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    transition: border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .choice:hover { border-color: var(--amber-deep); color: var(--chalk); }
+  .choice[aria-checked="true"], .choice[aria-pressed="true"] {
+    background: var(--amber); border-color: var(--amber); color: #201400; font-weight: 700;
+  }
+
+  label.field-label {
+    display: block; font-size: 14.5px; font-weight: 600; color: var(--chalk); margin-bottom: 10px;
+  }
+  .search-box-wrap { position: relative; margin-bottom: 12px; }
+  .search-box-wrap svg {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    width: 17px; height: 17px; pointer-events: none;
+  }
+  .search-box {
+    width: 100%; background: var(--bg-panel); border: 1px solid var(--line); color: var(--chalk);
+    font-family: inherit; font-size: 16px; padding: 12px 13px 12px 40px; border-radius: var(--radius-pill);
+    min-height: 44px;
+  }
+  .search-results { margin-bottom: 8px; max-height: 260px; overflow-y: auto; }
+  .drink-pick {
+    display: flex; justify-content: space-between; align-items: baseline;
+    width: 100%; text-align: left; font-family: inherit; color: var(--chalk);
+    padding: 12px 14px; background: var(--bg-panel); border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    margin-bottom: 6px; cursor: pointer; min-height: 44px;
+  }
+  .drink-pick:hover { border-color: var(--amber-deep); }
+  .drink-pick .dp-name { font-weight: 600; font-size: 14.5px; }
+  .drink-pick .dp-meta { font-size: 13px; color: var(--chalk-dim); }
+  .picked-banner {
+    background: var(--bg-panel); border: 1px solid var(--amber-deep); border-radius: var(--radius-sm);
+    padding: 11px 13px; margin-bottom: 16px; font-size: 14.5px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .picked-banner button {
+    background: none; border: 1px solid var(--line); color: var(--chalk);
+    font-family: inherit; font-size: 13px; padding: 6px 12px; border-radius: var(--radius-pill);
+    cursor: pointer; min-height: 36px;
+  }
+
+  .results { margin-top: 26px; }
+  h2.results-heading { font-size: 19px; font-weight: 700; color: #ecbd68; margin: 0 0 12px; }
+  .card { background: var(--bg-row); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .card-name { font-weight: 700; font-size: 16px; }
+  .card-abv {
+    color: #201400; background: var(--amber); font-weight: 700; font-size: 12.5px; white-space: nowrap;
+    padding: 3px 10px; border-radius: var(--radius-pill);
+  }
+  .card-meta { color: var(--chalk-dim); font-size: 13.5px; margin-top: 6px; }
+  .card-why { color: var(--chalk-dim); font-size: 13.5px; margin-top: 8px; font-weight: 500; }
+  .tag-row { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag { font-size: 12.5px; color: var(--chalk-dim); border: 1px solid var(--chalk-dim); padding: 3px 9px; border-radius: var(--radius-pill); }
+  .empty-state { color: #e6e1d4; font-size: 14.5px; padding: 18px 0; }
+  .diet-note { color: #e6e1d4; font-size: 12px; margin: 8px 0 0; line-height: 1.4; }
+
+  .card-actions { margin-top: 12px; display: flex; justify-content: flex-end; }
+  .had-btn {
+    background: none; border: 1px solid var(--line); color: var(--chalk-dim);
+    font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px;
+    border-radius: var(--radius-pill); cursor: pointer; min-height: 40px;
+  }
+  .had-btn:hover { border-color: var(--amber-deep); color: var(--chalk); }
+  .had-details { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .had-details summary {
+    cursor: pointer; font-size: 14px; font-weight: 600; color: #e6e1d4;
+    min-height: 40px; display: flex; align-items: center;
+  }
+  .had-note { color: #e6e1d4; font-size: 12px; margin: 6px 0 12px; line-height: 1.4; }
+  .had-list { list-style: none; margin: 0 0 14px; padding: 0; }
+  .had-list li {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--chalk);
+  }
+
+  .footer-feedback {
+    margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line);
+    text-align: center;
+  }
+  .footer-feedback a {
+    color: var(--amber); font-size: 14px; font-weight: 600; text-decoration: none;
+  }
+  .footer-feedback a:hover { text-decoration: underline; }
+
+  .beer-loader { width: 26px; height: 38px; flex-shrink: 0; overflow: visible; }
+  .glass-outline { fill: none; stroke: var(--chalk-dim); stroke-width: 2.5; stroke-linejoin: round; }
+  .beer-fill {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: beerFill 1.4s ease-in-out infinite;
+  }
+  @keyframes beerFill {
+    0%   { transform: scaleY(0); }
+    50%  { transform: scaleY(1); }
+    100% { transform: scaleY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .beer-fill { animation: none; transform: scaleY(0.5); }
+  }
+
+  .loading-overlay {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(10, 12, 10, 0.75);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .loading-overlay[hidden] { display: none; }
+  .loading-overlay-inner {
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    background: var(--bg-panel); border: 1px solid var(--line);
+    border-radius: 20px; padding: 32px 36px;
+    color: var(--chalk); font-size: 15px; font-weight: 600; text-align: center;
+  }
+  .beer-loader-lg { width: 56px; height: 80px; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+
+  @media (max-width: 480px) {
+    /* Stacked full-width buttons on phones: every button in a section is
+       guaranteed the same width (100%), and there's no leftover-row button
+       stretching wider than the others like there can be with a multi-column
+       grid when a section has an odd number of options. */
+    .choices { grid-template-columns: 1fr; }
+    .choice { justify-content: flex-start; text-align: left; padding: 12px 14px; }
+    .tab { font-size: 13px; padding: 12px 2px 14px; }
+  }
+  @media (max-width: 360px) {
+    h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true">
+  <div class="vignette"></div>
+  <div class="light l1"></div>
+  <div class="light l2"></div>
+  <div class="light l3"></div>
+  <div class="light l4"></div>
+  <div class="light l5"></div>
+  <div class="light l6"></div>
+  <div class="light l7"></div>
+  <div class="grain"></div>
+</div>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">iTAP International Tap House · Columbia</div>
+    <h1>What are you drinking tonight?</h1>
+    <div class="sub">Answer a few questions, or tell us something you already like — we'll point you to what's on tap or in the cooler.</div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Choose how to get a recommendation">
+    <span class="tab-thumb" id="tab-thumb" aria-hidden="true"></span>
+    <button class="tab" role="tab" id="tab-quiz" aria-selected="true" aria-controls="panel-quiz" data-tab="quiz">Take the quiz</button>
+    <button class="tab" role="tab" id="tab-similar" aria-selected="false" aria-controls="panel-similar" tabindex="-1" data-tab="similar">I already like something</button>
+  </div>
+
+  <div class="panel active" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+    <fieldset class="q">
+      <legend>What sounds good? (pick as many as you like)</legend>
+      <div class="choices" role="group" aria-label="Flavor preference" data-group="flavor">
+        <button type="button" class="choice" aria-pressed="false" data-value="hoppy-bitter">Hoppy and bitter</button>
+        <button type="button" class="choice" aria-pressed="false" data-value="malty-sweet">Malty and sweet</button>
+        <button type="button" class="choice" aria-pressed="false" data-value="fruity-tart">Fruity and tart</button>
+        <button type="button" class="choice" aria-pressed="false" data-value="crisp-light">Crisp and light</button>
+        <button type="button" class="choice" aria-pressed="false" data-value="dark-roasty">Dark and roasty</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="q">
+      <legend>How heavy do you want it? (pick as many as you like)</legend>
+      <div class="choices" role="group" aria-label="Body preference" data-group="body">
+        <button type="button" class="choice" aria-pressed="false" data-value="light">Light</button>
+        <button type="button" class="choice" aria-pressed="false" data-value="medium">Medium</button>
+        <button type="button" class="choice" aria-pressed="false" data-value="full">Full-bodied</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="q">
+      <legend>How strong? (pick as many as you like)</legend>
+      <div class="choices" role="group" aria-label="Strength preference" data-group="abv">
+        <button type="button" class="choice" aria-pressed="false" data-value="low">Sessionable, under 5%</button>
+        <button type="button" class="choice" aria-pressed="false" data-value="mid">Middle of the road, 5–8%</button>
+        <button type="button" class="choice" aria-pressed="false" data-value="high">Bring the heat, 8%+</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="q">
+      <legend>Draft or bottle?</legend>
+      <div class="choices" role="radiogroup" aria-label="Serving preference" data-group="serving">
+        <button type="button" class="choice" role="radio" aria-checked="false" data-value="tap">Draft</button>
+        <button type="button" class="choice" role="radio" aria-checked="false" data-value="bottle">Bottle</button>
+        <button type="button" class="choice" role="radio" aria-checked="false" data-value="either">Either's fine</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="q">
+      <legend>Anything we need to avoid? (optional)</legend>
+      <div class="choices" role="group" aria-label="Dietary restrictions" data-group="dietary">
+        <button type="button" class="choice" role="button" aria-pressed="false" data-value="gluten">Gluten-free only</button>
+        <button type="button" class="choice" role="button" aria-pressed="false" data-value="dairy">No dairy/lactose</button>
+        <button type="button" class="choice" role="button" aria-pressed="false" data-value="nuts">No nuts</button>
+        <button type="button" class="choice" role="button" aria-pressed="false" data-value="nonalcohol">Non-alcoholic only</button>
+      </div>
+      <p class="diet-note">Based on general ingredients for each style — always confirm with your bartender if you have a serious allergy.</p>
+    </fieldset>
+
+  </div>
+
+  <div class="panel" id="panel-similar" role="tabpanel" aria-labelledby="tab-similar" hidden>
+    <div class="q">
+      <label class="field-label" for="similar-search">What do you already like?</label>
+      <div class="search-box-wrap">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="6" stroke="var(--chalk-dim)" stroke-width="1.8"/>
+          <line x1="13" y1="13" x2="18" y2="18" stroke="var(--chalk-dim)" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <input type="text" class="search-box" id="similar-search" autocomplete="off"
+               aria-describedby="similar-search-hint" placeholder="Start typing a name, like Guinness or Duvel">
+      </div>
+      <span id="similar-search-hint" class="sr-only">Results will appear in a list below as you type. Select one to continue.</span>
+      <div class="search-results" id="similar-search-results" role="listbox" aria-label="Matching drinks"></div>
+    </div>
+    <div id="similar-picked" aria-live="polite"></div>
+
+    <fieldset class="q">
+      <legend>Anything we need to avoid? (optional)</legend>
+      <div class="choices" role="group" aria-label="Dietary restrictions" data-group="dietary2">
+        <button type="button" class="choice" role="button" aria-pressed="false" data-value="gluten">Gluten-free only</button>
+        <button type="button" class="choice" role="button" aria-pressed="false" data-value="dairy">No dairy/lactose</button>
+        <button type="button" class="choice" role="button" aria-pressed="false" data-value="nuts">No nuts</button>
+        <button type="button" class="choice" role="button" aria-pressed="false" data-value="nonalcohol">Non-alcoholic only</button>
+      </div>
+      <p class="diet-note">Based on general ingredients for each style — always confirm with your bartender if you have a serious allergy.</p>
+    </fieldset>
+
+  </div>
+
+  <div class="results" id="results" aria-live="polite"></div>
+
+  <details class="had-details" id="had-details" hidden>
+    <summary>Drinks you've marked as had (<span id="had-count">0</span>)</summary>
+    <p class="had-note">Saved on this phone only. They won't be recommended again here. Clearing your browser data or switching phones resets the list.</p>
+    <ul class="had-list" id="had-list"></ul>
+    <button type="button" class="had-btn" id="had-clear">Clear all</button>
+  </details>
+  <div class="sr-only" id="had-status" role="status" aria-live="polite"></div>
+
+  <div class="footer-feedback">
+    <a href="https://forms.gle/vNyLLnP5HH8qidDo8" target="_blank" rel="noopener">Give us feedback on this tool →</a>
+  </div>
+
+</div>
+
+<div class="loading-overlay" id="loading-overlay" hidden>
+  <div class="loading-overlay-inner" role="status">
+    <svg class="beer-loader beer-loader-lg" viewBox="0 0 40 56" aria-hidden="true">
+      <defs>
+        <linearGradient id="beerGradOverlay" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f0ece1"/>
+          <stop offset="14%" stop-color="#f0ece1"/>
+          <stop offset="14%" stop-color="#e0ac4f"/>
+          <stop offset="100%" stop-color="#b5792a"/>
+        </linearGradient>
+        <clipPath id="glassClipOverlay">
+          <path d="M7,5 L33,5 L29,49 L11,49 Z"/>
+        </clipPath>
+      </defs>
+      <rect class="beer-fill" x="0" y="5" width="40" height="44" fill="url(#beerGradOverlay)" clip-path="url(#glassClipOverlay)"/>
+      <path class="glass-outline" d="M6,4 L34,4 L30,50 L10,50 Z"/>
+    </svg>
+    <span>Finding your picks…</span>
+  </div>
+</div>
+
+<script>
+// ============ STYLE PROFILES ============
+const STYLE_PROFILES = {
+  "ipa": {tags:["hoppy","bitter"], body:"medium"},
+  "hazy ipa": {tags:["hoppy","fruity"], body:"medium"},
+  "double ipa": {tags:["hoppy","bitter"], body:"full"},
+  "session ipa": {tags:["hoppy","crisp"], body:"light"},
+  "american pale ale": {tags:["hoppy","crisp"], body:"light"},
+  "english pale ale": {tags:["malty","crisp"], body:"medium"},
+  "american strong ale": {tags:["hoppy","bitter","malty"], body:"full"},
+  "american adjunct lager": {tags:["crisp"], body:"light"},
+  "american light lager": {tags:["crisp"], body:"light"},
+  "euro pale lager": {tags:["crisp","malty"], body:"light"},
+  "lager/pilsner": {tags:["crisp"], body:"light"},
+  "lager": {tags:["crisp"], body:"light"},
+  "amber lager": {tags:["malty","crisp"], body:"medium"},
+  "german pilsner": {tags:["crisp","hoppy"], body:"light"},
+  "czech pilsner": {tags:["crisp","malty"], body:"light"},
+  "vienna lager": {tags:["malty","crisp"], body:"medium"},
+  "munich helles lager": {tags:["malty","crisp"], body:"light"},
+  "munich dunkel lager": {tags:["malty","roasty"], body:"medium"},
+  "dark lager": {tags:["malty","roasty"], body:"medium"},
+  "marzen": {tags:["malty","crisp"], body:"medium"},
+  "oktoberfest": {tags:["malty","crisp"], body:"medium"},
+  "kolsch": {tags:["crisp","fruity"], body:"light"},
+  "scottish ale": {tags:["malty","smooth"], body:"medium"},
+  "belgian strong dark ale": {tags:["fruity","spicy","malty","sweet"], body:"full"},
+  "belgian strong pale ale": {tags:["fruity","spicy","crisp"], body:"medium"},
+  "belgian pale ale": {tags:["fruity","malty"], body:"medium"},
+  "belgian blonde ale": {tags:["fruity","crisp","sweet"], body:"medium"},
+  "dubbel": {tags:["malty","fruity","sweet"], body:"full"},
+  "tripel": {tags:["fruity","spicy","crisp"], body:"medium"},
+  "witbier": {tags:["fruity","crisp","spicy"], body:"light"},
+  "saison": {tags:["spicy","fruity","crisp"], body:"light"},
+  "flanders red ale": {tags:["sour","fruity"], body:"medium"},
+  "fruited lambic": {tags:["sour","fruity","sweet"], body:"light"},
+  "american wild ale": {tags:["sour","fruity"], body:"light"},
+  "wild/sour": {tags:["sour","fruity"], body:"light"},
+  "gose": {tags:["sour","crisp"], body:"light"},
+  "fruited sour ale": {tags:["sour","fruity"], body:"light"},
+  "fruit beer": {tags:["fruity","sweet"], body:"light"},
+  "fruited ale": {tags:["fruity","sweet","spicy"], body:"medium"},
+  "fruit/vegetable": {tags:["fruity","sweet"], body:"light"},
+  "fruit/vegetable beer": {tags:["fruity","sweet"], body:"light"},
+  "fruited wheat ale": {tags:["fruity","crisp","sweet"], body:"light"},
+  "wheat ale": {tags:["crisp","fruity"], body:"light"},
+  "american wheat ale": {tags:["crisp","fruity"], body:"light"},
+  "hefeweizen": {tags:["fruity","crisp","smooth"], body:"light"},
+  "dunkelweizen": {tags:["malty","fruity","roasty"], body:"medium"},
+  "kristalweizen": {tags:["crisp","fruity"], body:"light"},
+  "weizenbock": {tags:["malty","fruity","sweet"], body:"full"},
+  "doppelbock": {tags:["malty","sweet"], body:"full"},
+  "maibock": {tags:["malty","crisp"], body:"medium"},
+  "bock": {tags:["malty","sweet"], body:"medium"},
+  "american brown ale": {tags:["malty","roasty","smooth"], body:"medium"},
+  "british brown ale": {tags:["malty","smooth"], body:"medium"},
+  "amber/red ale": {tags:["malty","crisp"], body:"medium"},
+  "american blonde ale": {tags:["crisp","smooth"], body:"light"},
+  "blonde ale": {tags:["crisp","smooth"], body:"light"},
+  "cream ale": {tags:["crisp","smooth"], body:"light"},
+  "porter": {tags:["roasty","malty","smooth"], body:"medium"},
+  "english porter": {tags:["roasty","malty","smooth"], body:"medium"},
+  "american porter": {tags:["roasty","malty"], body:"medium"},
+  "oatmeal stout": {tags:["roasty","smooth","sweet"], body:"full"},
+  "milk stout": {tags:["roasty","sweet","smooth"], body:"full"},
+  "irish stout": {tags:["roasty","smooth"], body:"medium"},
+  "stout": {tags:["roasty","smooth"], body:"medium"},
+  "imperial stout": {tags:["roasty","sweet","malty"], body:"full"},
+  "english stout": {tags:["roasty","sweet"], body:"full"},
+  "cider": {tags:["fruity","crisp","sweet"], body:"light"},
+  "dry cider": {tags:["fruity","crisp"], body:"light"},
+  "semi-sweet cider": {tags:["fruity","sweet","crisp"], body:"light"},
+  "seltzer": {tags:["crisp","fruity"], body:"light"},
+  "sparkling water": {tags:["crisp"], body:"light"},
+  "radler": {tags:["fruity","crisp","sweet"], body:"light"},
+};
+const DEFAULT_PROFILE = {tags:["balanced"], body:"medium"};
+
+const ALLERGEN_OVERRIDES = {
+  105: {dairy:true},   // Left Hand Nitro Milk Stout
+  191: {dairy:true},   // Maplewood Fat Pug (Milk Stout)
+  239: {nuts:true},    // Rogue Hazelnut Brown Nectar
+  // Estrella Daura removed from overrides: "gluten-removed" beer is not the
+  // same as gluten-free in the US, and shouldn't be marked safe without
+  // staff confirmation. Defaults to gluten:true like any other beer style.
+};
+
+function profileFor(style) {
+  return STYLE_PROFILES[style.toLowerCase()] || DEFAULT_PROFILE;
+}
+function allergensFor(id, style) {
+  const s = style.toLowerCase();
+  let gluten = true, dairy = false, nuts = false;
+  if (s.includes("cider") || s.includes("seltzer") || s.includes("sparkling water")) gluten = false;
+  if (s.includes("milk stout")) dairy = true;
+  return Object.assign({gluten, dairy, nuts}, ALLERGEN_OVERRIDES[id] || {});
+}
+
+// ============ RAW DRINK DATA ============
+// {id, name, origin, style, abv (number or null), size, serving}
+// Cocktails removed (no ABV listed on the site and not part of the beer/cider recommender scope).
+const RAW = [
+  [1,"Bell's Expedition Stout","Michigan","Imperial Stout",10.5,"12oz","tap"],
+  [2,"Guinness","Ireland","Irish Stout",4.7,"pint","tap"],
+  [3,"Estrella Jalisco","Mexico","American Adjunct Lager",4.5,"pint","tap"],
+  [4,"Rothaus German Pilsner","Germany","German Pilsner",5.1,"pint","tap"],
+  [5,"Pilsner Urquell","Czechia","Czech Pilsner",4.4,"pint","tap"],
+  [6,"Boulevard Mizzou Brew","Missouri","Lager",4.0,"pint","tap"],
+  [7,"Logboat Helles Lager","Missouri","Munich Helles Lager",4.5,"pint","tap"],
+  [8,"Evil Twin Game Day Beer","USA","American Adjunct Lager",4.5,"pint","tap"],
+  [9,"Yuengling Lager","Pennsylvania","Amber Lager",4.5,"pint","tap"],
+  [10,"Michelob Ultra","USA","American Light Lager",4.2,"pint","tap"],
+  [11,"Prairie Itty Bitty Banana","Oklahoma","Fruited Sour Ale",5.0,"pint","tap"],
+  [12,"Bluewood Raspberry Hoptart","Missouri","Fruited Sour Ale",5.0,"pint","tap"],
+  [13,"Prairie Tiny Yesses","Oklahoma","Fruited Sour Ale",5.0,"pint","tap"],
+  [14,"Waves Golden Cider","USA","Semi-Sweet Cider",5.0,"pint","tap"],
+  [15,"Quirk Tiger Paw Punch","Missouri","Fruit Beer",5.5,"pint","tap"],
+  [16,"Lindemans Framboise","Belgium","Fruited Lambic",4.0,"12oz","tap"],
+  [17,"Chouffe Cherry","Belgium","Fruit Beer",8.0,"12oz","tap"],
+  [18,"Two Pitchers Radler","Missouri","Radler",9.1,"pint","tap"],
+  [19,"KC Bier Co Dunkel","Missouri","Munich Dunkel Lager",5.1,"pint","tap"],
+  [20,"Logboat Knothole","Missouri","Amber/Red Ale",5.5,"pint","tap"],
+  [21,"Yuengling Oktoberfest","Pennsylvania","Marzen",5.5,"pint","tap"],
+  [22,"Toppling Goliath Oktoberfest","Iowa","Marzen",5.2,"pint","tap"],
+  [23,"Delirium Black","Belgium","Belgian Strong Dark Ale",11.5,"12oz","tap"],
+  [24,"Founders Nitro Rubaeus","Michigan","Fruit Beer",5.7,"pint","tap"],
+  [25,"Off Color Juicy Beer for Bugs","Illinois","Hazy IPA",6.5,"pint","tap"],
+  [26,"2nd Shift Retro Brew","Missouri","American Pale Ale",5.5,"pint","tap"],
+  [27,"3 Floyds Zombie Dust","Indiana","American Pale Ale",6.2,"pint","tap"],
+  [28,"Transparent Sock Hop Vanilla Cream Ale","Missouri","Cream Ale",6.5,"pint","tap"],
+  [29,"Arch City Haze","Missouri","Hazy IPA",7.3,"pint","tap"],
+  [30,"Hopewell Bound","Missouri","IPA",6.8,"pint","tap"],
+  [31,"4 Hands Voltron","Missouri","IPA",7.5,"pint","tap"],
+  [32,"Boulevard Space Camper","Missouri","Session IPA",5.4,"pint","tap"],
+  [33,"KC Bier Co Hefeweizen","Missouri","Hefeweizen",5.2,"pint","tap"],
+  [34,"Weihenstephaner Hefeweissbier","Germany","Hefeweizen",5.4,"pint","tap"],
+  [35,"Golden Road Mango Cart","California","Fruited Wheat Ale",4.0,"pint","tap"],
+  [36,"Boulevard Unfiltered Wheat","Missouri","American Wheat Ale",4.4,"pint","tap"],
+  [37,"Busch","USA","American Adjunct Lager",4.3,"pint","tap"],
+  [38,"Bell's Amber","Michigan","Amber/Red Ale",5.8,"pint","tap"],
+  [39,"Logboat Lite Lager","Missouri","American Light Lager",4.0,"pint","tap"],
+  [40,"2nd Shift Art of Neurosis","Missouri","IPA",7.7,"16oz","bottle"],
+  [41,"2nd Shift Little Big Hop","Missouri","Hazy IPA",4.9,"16oz","bottle"],
+  [42,"2nd Shift Technical Ecstasy","Missouri","Czech Pilsner",5.4,"16oz","bottle"],
+  [43,"4 Hands City Wide Pale Ale","Missouri","American Pale Ale",5.5,"16oz","bottle"],
+  [44,"4 Hands Divided Sky Rye","Missouri","IPA",6.5,"12oz","bottle"],
+  [45,"4 Hands Incarnation","Missouri","IPA",6.5,"12oz","bottle"],
+  [254,"4 Hands Pineapple Mango Seltzer","Missouri","Seltzer",4.0,"16oz","bottle"],
+  [255,"4 Hands Ripple","Missouri","Witbier",5.0,"16oz","bottle"],
+  [256,"4 Hands Single Speed","Missouri","American Blonde Ale",5.0,"16oz","bottle"],
+  [257,"Boone County Brown","Missouri","American Brown Ale",4.5,"12oz","bottle"],
+  [258,"Boulevard Pale Ale","Missouri","American Pale Ale",4.9,"12oz","bottle"],
+  [259,"Boulevard Space Camper (bottle)","Missouri","IPA",5.9,"12oz","bottle"],
+  [260,"Boulevard Tank 7","Missouri","Saison",8.5,"12oz","bottle"],
+  [261,"Boulevard Unfiltered Wheat (bottle)","Missouri","American Wheat Ale",4.6,"12oz","bottle"],
+  [262,"Brick River Cornerstone","Missouri","Semi-Sweet Cider",5.5,"16oz","bottle"],
+  [263,"Brick River Crisp Apple","Missouri","Semi-Sweet Cider",5.2,"12oz","bottle"],
+  [264,"Brick River Homestead","Missouri","Semi-Sweet Cider",5.0,"16oz","bottle"],
+  [265,"Busch (bottle)","Missouri","American Adjunct Lager",4.3,"16oz","bottle"],
+  [266,"Busch Light","Missouri","American Adjunct Lager",3.8,"16oz","bottle"],
+  [267,"Civil Life American Brown Ale","Missouri","American Brown Ale",4.8,"12oz","bottle"],
+  [268,"Civil Life Cream Ale","Missouri","Cream Ale",4.3,"12oz","bottle"],
+  [269,"Logboat Bobber","Missouri","Vienna Lager",4.9,"12oz","bottle"],
+  [270,"Logboat Dark Matter","Missouri","Porter",6.6,"12oz","bottle"],
+  [271,"Logboat Lookout","Missouri","American Pale Ale",5.5,"12oz","bottle"],
+  [272,"Logboat Shiphead","Missouri","Fruited Wheat Ale",5.2,"12oz","bottle"],
+  [273,"Logboat Snapper","Missouri","IPA",7.2,"12oz","bottle"],
+  [274,"Mother's Chugsuckle Sunshine","Missouri","Hazy IPA",6.5,"12oz","bottle"],
+  [275,"Mother's Lil Helper","Missouri","Hazy IPA",7.0,"12oz","bottle"],
+  [276,"Perennial Saison De Lis","Missouri","Saison",5.0,"16oz","bottle"],
+  [277,"Perennial Southside Blonde","Missouri","Belgian Blonde Ale",5.5,"16oz","bottle"],
+  [278,"Quirk Blackberry Sage Seltzer","Missouri","Seltzer",4.2,"12oz","bottle"],
+  [279,"Quirk Blueberry Lemon Seltzer","Missouri","Seltzer",4.2,"12oz","bottle"],
+  [280,"Quirk Cherry Blossom Lime Seltzer","Missouri","Seltzer",4.2,"12oz","bottle"],
+  [281,"Quirk Strawberry Basil Seltzer","Missouri","Seltzer",4.2,"12oz","bottle"],
+  [282,"Schlafly Hefeweizen","Missouri","Hefeweizen",3.8,"12oz","bottle"],
+  [283,"Schlafly Kolsch","Missouri","Kolsch",4.5,"12oz","bottle"],
+  [284,"Schlafly Oatmeal Stout","Missouri","Oatmeal Stout",5.7,"12oz","bottle"],
+  [285,"Schlafly Oktoberfest (Fall)","Missouri","Marzen",6.0,"16oz","bottle"],
+  [286,"Schlafly Pale Ale","Missouri","English Pale Ale",4.4,"12oz","bottle"],
+  [287,"Schlafly Pumpkin (Fall)","Missouri","Fruited Ale",8.0,"12oz","bottle"],
+  [288,"Schlafly Rspb Hef (Spring/Summer)","Missouri","Hefeweizen",4.1,"12oz","bottle"],
+  [289,"Schlafly White Lager","Missouri","Lager",5.0,"16oz","bottle"],
+  [290,"Urban Chestnut Schnickelfritz","Missouri","Hefeweizen",4.8,"16.9oz","bottle"],
+  [291,"Urban Chestnut Stammtisch","Missouri","German Pilsner",5.4,"16oz","bottle"],
+  [292,"Urban Chestnut Stlipa","Missouri","Double IPA",8.0,"16.9oz","bottle"],
+  [293,"Urban Chestnut Underdog","Missouri","American Adjunct Lager",4.7,"16oz","bottle"],
+  [294,"Urban Chestnut Zwickel","Missouri","Munich Helles Lager",4.8,"16.9oz","bottle"],
+  [295,"Waves Dry Cider","Missouri","Cider",6.9,"12oz","bottle"],
+  [296,"Waves Semi-Sweet Cider","Missouri","Cider",6.9,"12oz","bottle"],
+  [46,"Fosters","Australia","American Adjunct Lager",5.0,"25.4oz","bottle"],
+  [47,"Stiegl Grapefruit Radler","Austria","Radler",2.5,"16.9oz","bottle"],
+  [48,"Stiegl Lemon Radler","Austria","Radler",2.5,"16.9oz","bottle"],
+  [49,"Chimay Dark Grande Reserve (blue)","Belgium","Belgian Strong Dark Ale",9.0,"11.2oz","bottle"],
+  [50,"Chimay Premiere (red)","Belgium","Dubbel",7.0,"11.2oz","bottle"],
+  [51,"Chimay Tripel (white)","Belgium","Tripel",8.0,"11.2oz","bottle"],
+  [52,"Delirium Nocturnum","Belgium","Belgian Strong Dark Ale",8.5,"11.2oz","bottle"],
+  [53,"Delirium Tremens","Belgium","Belgian Strong Pale Ale",8.5,"16.9oz","bottle"],
+  [54,"Duchesse de Bourgogne","Belgium","Flanders Red Ale",6.2,"11.2oz","bottle"],
+  [55,"Duvel","Belgium","Belgian Strong Pale Ale",8.5,"11.2oz","bottle"],
+  [56,"Gulden Draak","Belgium","Belgian Strong Dark Ale",10.5,"11.2oz","bottle"],
+  [57,"Hoegaarden","Belgium","Witbier",4.9,"11.2oz","bottle"],
+  [58,"Karmeliet Tripel","Belgium","Tripel",8.4,"11.2oz","bottle"],
+  [59,"La Chouffe","Belgium","Belgian Strong Pale Ale",8.0,"11.2oz","bottle"],
+  [60,"Leffe Blonde","Belgium","Belgian Blonde Ale",6.6,"11.2oz","bottle"],
+  [61,"Lindemans Framboise (raspberry)","Belgium","Fruited Lambic",4.0,"12oz","bottle"],
+  [62,"Lindemans Kriek (cherry)","Belgium","Fruited Lambic",4.0,"12oz","bottle"],
+  [63,"Lindemans Peche (peach)","Belgium","Fruited Lambic",4.0,"12oz","bottle"],
+  [64,"Orval Trappist Ale","Belgium","Belgian Pale Ale",6.9,"11.2oz","bottle"],
+  [65,"Rochefort 10","Belgium","Belgian Strong Dark Ale",11.3,"11.2oz","bottle"],
+  [66,"Rochefort 6","Belgium","Dubbel",7.5,"11.2oz","bottle"],
+  [67,"Rochefort 8","Belgium","Belgian Strong Dark Ale",9.2,"11.2oz","bottle"],
+  [68,"Saison Dupont","Belgium","Saison",6.5,"11.2oz","bottle"],
+  [69,"St. Bernardus Abt 12","Belgium","Belgian Strong Dark Ale",10.5,"11.2oz","bottle"],
+  [70,"St. Bernardus Tripel","Belgium","Tripel",8.0,"11.2oz","bottle"],
+  [71,"St. Bernardus Witbier","Belgium","Witbier",5.5,"11.2oz","bottle"],
+  [72,"Stella Artois","Belgium","Euro Pale Lager",5.2,"12oz","bottle"],
+  [73,"Stella Cidre","Belgium","Semi-Sweet Cider",4.5,"12oz","bottle"],
+  [74,"Westmalle Dubbel","Belgium","Dubbel",7.0,"11.2oz","bottle"],
+  [75,"Westmalle Tripel","Belgium","Tripel",9.5,"11.2oz","bottle"],
+  [76,"Xingu Black Beer","Brazil","Dark Lager",4.7,"12oz","bottle"],
+  [79,"Firestone Walker Mind Haze","California","Hazy IPA",6.2,"12oz","bottle"],
+  [80,"Firestone Walker 805","California","Blonde Ale",4.7,"12oz","bottle"],
+  [81,"Firestone Walker Union Jack","California","IPA",7.5,"12oz","bottle"],
+  [82,"Golden Road Mango Cart (bottle)","California","Fruited Wheat Ale",null,"12oz","bottle"],
+  [83,"Lagunitas Daytime","California","Session IPA",4.0,"12oz","bottle"],
+  [84,"Lagunitas Hoppy Refresher","California","Sparkling Water",null,"12oz","bottle"],
+  [85,"Lagunitas IPA","California","IPA",5.7,"12oz","bottle"],
+  [86,"Lagunitas Lil' Sumpin'","California","IPA",7.5,"12oz","bottle"],
+  [87,"North Coast Old Rasputin","California","Imperial Stout",9.0,"12oz","bottle"],
+  [88,"North Coast Scrimshaw","California","German Pilsner",4.4,"12oz","bottle"],
+  [89,"Sierra Nevada Hazy Little Thing","California","Hazy IPA",6.7,"12oz","bottle"],
+  [90,"Sierra Nevada Torpedo","California","IPA",7.2,"16oz","bottle"],
+  [91,"Sierra Nevada Pale Ale","California","American Pale Ale",5.6,"16oz","bottle"],
+  [92,"Stone Arrogant Bastard","California","American Strong Ale",7.2,"16oz","bottle"],
+  [93,"Stone IPA","California","IPA",6.9,"12oz","bottle"],
+  [94,"Labatt Blue","Canada","American Adjunct Lager",5.0,"12oz","bottle"],
+  [95,"Moosehead","Canada","American Adjunct Lager",5.0,"12oz","bottle"],
+  [96,"Unibroue Blanche de Chambly","Canada","Witbier",5.0,"12oz","bottle"],
+  [97,"Unibroue La Fin du Monde","Canada","Tripel",9.0,"12oz","bottle"],
+  [98,"Tsingtao","China","Euro Pale Lager",4.8,"11.2oz","bottle"],
+  [99,"Avery White Rascal","Colorado","Witbier",5.5,"12oz","bottle"],
+  [297,"Avery Island Rascal","Colorado","Witbier",5.6,"12oz","bottle"],
+  [100,"Breckenridge Vanilla Porter","Colorado","American Porter",4.7,"12oz","bottle"],
+  [101,"Coors Banquet","Colorado","Lager",5.0,"12oz","bottle"],
+  [102,"Crooked Stave Sour Rose","Colorado","Fruited Sour Ale",4.5,"12oz","bottle"],
+  [103,"Great Divide Titan IPA","Colorado","IPA",6.8,"12oz","bottle"],
+  [104,"Great Divide Yeti","Colorado","Imperial Stout",9.5,"12oz","bottle"],
+  [105,"Left Hand Nitro Milk Stout","Colorado","Milk Stout",6.0,"12oz","bottle"],
+  [106,"New Belgium Fat Tire","Colorado","Blonde Ale",5.2,"12oz","bottle"],
+  [107,"New Belgium Voodoo Ranger","Colorado","IPA",7.0,"12oz","bottle"],
+  [108,"New Belgium VR Juice Force","Colorado","IPA",9.5,"12oz","bottle"],
+  [109,"New Belgium Imp. Voodoo Rgr","Colorado","IPA",9.0,"12oz","bottle"],
+  [110,"Odell 90 Shilling","Colorado","Scottish Ale",5.3,"12oz","bottle"],
+  [111,"Odell Hazer Tag","Colorado","IPA",7.0,"12oz","bottle"],
+  [112,"Odell IPA","Colorado","IPA",7.0,"12oz","bottle"],
+  [113,"Odell Lagerado","Colorado","Lager",5.0,"12oz","bottle"],
+  [114,"Odell Sippin Pretty","Colorado","Fruited Sour Ale",4.5,"12oz","bottle"],
+  [115,"Oskar Blues Dale's Pale Ale","Colorado","American Pale Ale",6.5,"12oz","bottle"],
+  [116,"Oskar Blues Mama's Little Yella Pils","Colorado","Czech Pilsner",5.3,"12oz","bottle"],
+  [117,"Athletic Free Wave","Connecticut","Hazy IPA",null,"12oz","bottle"],
+  [118,"Athletic IPA","Connecticut","IPA",null,"12oz","bottle"],
+  [119,"Athletic Upside Dawn","Connecticut","Blonde Ale",null,"12oz","bottle"],
+  [120,"Czechvar Lager","Czechia","Czech Pilsner",5.0,"11.2oz","bottle"],
+  [121,"Pilsner Urquell (bottle)","Czechia","Czech Pilsner",4.4,"11.2oz","bottle"],
+  [122,"Praga","Czechia","Lager",4.5,"16oz","bottle"],
+  [123,"Rebel","Czechia","Session IPA",4.4,"11.2oz","bottle"],
+  [124,"Dogfish Head 60 Minute","Delaware","IPA",6.0,"12oz","bottle"],
+  [125,"Dogfish Head 90 Minute","Delaware","IPA",9.0,"12oz","bottle"],
+  [126,"Dogfish Head SeaQuench","Delaware","Gose",4.9,"12oz","bottle"],
+  [127,"Dogfish Head Slightly Mighty","Delaware","IPA",4.0,"12oz","bottle"],
+  [128,"Carlsberg","Denmark","Euro Pale Lager",5.0,"11.2oz","bottle"],
+  [129,"Newcastle Brown Ale","England","British Brown Ale",4.7,"12oz","bottle"],
+  [130,"Old Speckled Hen","England","English Pale Ale",5.2,"12oz","bottle"],
+  [131,"Robinsons Trooper","England","English Pale Ale",6.8,"16.9oz","bottle"],
+  [132,"Sam Smith's Organic Perry Cider","England","Semi-Sweet Cider",5.0,"12oz","bottle"],
+  [133,"Samuel Smith's Apricot Ale","England","Fruit Beer",5.1,"12oz","bottle"],
+  [134,"Samuel Smith's Nut Brown Ale","England","British Brown Ale",5.0,"12oz","bottle"],
+  [135,"Samuel Smith's Oatmeal Stout","England","Oatmeal Stout",5.0,"12oz","bottle"],
+  [136,"Samuel Smith's Organic Cherry","England","Fruit Beer",5.1,"18.7oz","bottle"],
+  [137,"Samuel Smith's Organic Chocolate","England","English Stout",5.0,"12oz","bottle"],
+  [138,"Samuel Smith's Organic Raspberry","England","Fruit Beer",5.0,"18.7oz","bottle"],
+  [139,"Samuel Smith's Organic Strawberry","England","Fruit Beer",5.0,"18.7oz","bottle"],
+  [140,"Samuel Smith's Pure Brewed Lager","England","Euro Pale Lager",5.0,"12oz","bottle"],
+  [141,"Samuel Smith's Taddy Porter","England","English Porter",3.8,"12oz","bottle"],
+  [142,"Strongbow Original Dry","England","Dry Cider",5.3,"16oz","bottle"],
+  [143,"Wexford Irish Creme Style Ale","England","Cream Ale",5.0,"14.9oz","bottle"],
+  [144,"Youngs Double Chocolate Stout","England","English Stout",5.2,"16.9oz","bottle"],
+  [145,"Habesha","Ethiopia","Euro Pale Lager",4.8,"12oz","bottle"],
+  [146,"Cigar City Jai Alai","Florida","IPA",7.5,"12oz","bottle"],
+  [147,"Cigar City Maduro Brown","Florida","American Brown Ale",5.5,"12oz","bottle"],
+  [148,"Kronenbourg 1664","France","Witbier",5.9,"11.2oz","bottle"],
+  [149,"Kronenbourg Blanc","France","Euro Pale Lager",5.0,"11.2oz","bottle"],
+  [150,"Ayinger Altbairisch Dunkel","Germany","Munich Dunkel Lager",5.0,"16.9oz","bottle"],
+  [151,"Ayinger Brau-Weiss","Germany","Hefeweizen",5.1,"16.9oz","bottle"],
+  [152,"Ayinger Celebrator","Germany","Doppelbock",6.7,"11.2oz","bottle"],
+  [153,"Ayinger Jahrhundert","Germany","Munich Helles Lager",5.5,"16.9oz","bottle"],
+  [154,"Ayinger UR-Weiss","Germany","Dunkelweizen",5.8,"16.9oz","bottle"],
+  [155,"Becks","Germany","German Pilsner",4.9,"12oz","bottle"],
+  [156,"Bitburger","Germany","German Pilsner",4.5,"11.2oz","bottle"],
+  [157,"Fruh","Germany","Kolsch",4.8,"16oz","bottle"],
+  [158,"Goller","Germany","Lager",4.9,"20oz","bottle"],
+  [159,"Hacker Pschorr","Germany","Hefeweizen",5.2,"11.2oz","bottle"],
+  [160,"Hofbrau Dunkel","Germany","Munich Dunkel Lager",5.5,"11.2oz","bottle"],
+  [161,"Hofbrau Hefeweizen","Germany","Hefeweizen",5.1,"16.9oz","bottle"],
+  [162,"Hofbrau Original","Germany","Munich Helles Lager",5.1,"11.2oz","bottle"],
+  [163,"Hofbrau Oktoberfest","Germany","Marzen",5.5,"11.2oz","bottle"],
+  [164,"Paulaner Hefe-Weizen","Germany","Hefeweizen",5.5,"16.9oz","bottle"],
+  [165,"Paulaner Oktoberfest-Marzen","Germany","Marzen",5.8,"11.2oz","bottle"],
+  [166,"Paulaner Municher","Germany","Munich Helles Lager",4.9,"11.2oz","bottle"],
+  [167,"Paulaner Salvator","Germany","Doppelbock",7.9,"16.9oz","bottle"],
+  [168,"Reissdorf Kolsch","Germany","Kolsch",4.8,"12oz","bottle"],
+  [169,"Schofferhofer Grapefruit","Germany","Fruit Beer",5.0,"12oz","bottle"],
+  [170,"Schofferhofer Pineapple","Germany","Fruit Beer",4.8,"12oz","bottle"],
+  [171,"Warsteiner Dunkel","Germany","Munich Dunkel Lager",4.9,"11.2oz","bottle"],
+  [172,"Warsteiner Pilsner","Germany","German Pilsner",4.8,"11.2oz","bottle"],
+  [173,"Weihenstephaner Dunkel","Germany","Dunkelweizen",5.3,"16.9oz","bottle"],
+  [174,"Weihenstephaner Hefe Weissbier (bottle)","Germany","Hefeweizen",5.4,"16.9oz","bottle"],
+  [175,"Weihenstephaner Korbinian","Germany","Doppelbock",7.4,"16.9oz","bottle"],
+  [176,"Weihenstephaner Kristal Weissbier","Germany","Kristalweizen",5.4,"11.2oz","bottle"],
+  [177,"Weihenstephaner Pilsner","Germany","German Pilsner",5.1,"16.9oz","bottle"],
+  [178,"Weihenstephaner Vitus","Germany","Weizenbock",7.7,"16.9oz","bottle"],
+  [179,"Weihenstephener Original","Germany","Munich Helles Lager",5.1,"16.9oz","bottle"],
+  [180,"Mythos","Greece","Lager",4.7,"11.2oz","bottle"],
+  [181,"Kona Big Wave","Hawaii","Blonde Ale",4.4,"12oz","bottle"],
+  [182,"Kona Longboard","Hawaii","Lager",4.6,"12oz","bottle"],
+  [183,"Destihl Pickle Sour","Illinois","Fruit/Vegetable Beer",5.3,"12oz","bottle"],
+  [184,"Destihl Sour (rotating)","Illinois","American Wild Ale",6.0,"12oz","bottle"],
+  [185,"Goose Island 312","Illinois","American Wheat Ale",4.2,"12oz","bottle"],
+  [186,"Goose Island IPA","Illinois","IPA",6.0,"12oz","bottle"],
+  [187,"Goose Island Matilda","Illinois","Belgian Strong Pale Ale",7.0,"12oz","bottle"],
+  [188,"Goose Island Neon Bear Hug","Illinois","IPA",7.0,"16oz","bottle"],
+  [189,"Goose Island Sofie","Illinois","Saison",8.0,"12oz","bottle"],
+  [190,"Maplewood Son of Juice","Illinois","IPA",6.3,"12oz","bottle"],
+  [191,"Maplewood Fat Pug","Illinois","Milk Stout",5.9,"16oz","bottle"],
+  [192,"Maplewood Pulaski Pils","Illinois","German Pilsner",5.1,"16oz","bottle"],
+  [193,"Off Color Apex Predator","Illinois","Saison",6.5,"16oz","bottle"],
+  [194,"Off Color Beer For Tacos","Illinois","Gose",4.5,"16oz","bottle"],
+  [195,"Old Bakery Citrus Wheat","Illinois","Fruited Wheat Ale",6.3,"16oz","bottle"],
+  [196,"Old Bakery Blueberry Wheat","Illinois","Fruited Wheat Ale",5.8,"16oz","bottle"],
+  [197,"Toppling Goliath King Sue","Iowa","Hazy IPA",7.8,"16oz","bottle"],
+  [198,"Toppling Goliath Pseudo Sue","Iowa","American Pale Ale",5.8,"16oz","bottle"],
+  [199,"Guinness (bottle)","Ireland","Irish Stout",4.2,"16oz","bottle"],
+  [200,"Harp","Ireland","Lager",5.0,"12oz","bottle"],
+  [201,"Magners Original Cider","Ireland","Cider",5.0,"22oz","bottle"],
+  [202,"Murphys Stout","Ireland","Stout",5.0,"16.9oz","bottle"],
+  [203,"Smithwick's","Ireland","Amber/Red Ale",4.5,"12oz","bottle"],
+  [204,"Birra Moretti","Italy","Euro Pale Lager",4.6,"11.2oz","bottle"],
+  [205,"Menabrea","Italy","Euro Pale Lager",4.8,"11.2oz","bottle"],
+  [206,"Peroni","Italy","Euro Pale Lager",4.7,"11.2oz","bottle"],
+  [207,"Red Stripe","Jamaica","American Adjunct Lager",4.7,"12oz","bottle"],
+  [208,"Asahi","Japan","Euro Pale Lager",5.0,"12oz","bottle"],
+  [209,"Sapporo Premium","Japan","Euro Pale Lager",5.0,"22oz","bottle"],
+  [210,"Abita Amber","Louisiana","Amber/Red Ale",5.0,"12oz","bottle"],
+  [211,"Abita Purple Haze","Louisiana","Fruit Beer",4.2,"12oz","bottle"],
+  [212,"Sea Dog Blueberry Wheat","Maine","Fruited Wheat Ale",4.5,"12oz","bottle"],
+  [213,"Corona Extra","Mexico","American Adjunct Lager",4.6,"16oz","bottle"],
+  [214,"Dos Equis Special Lager","Mexico","American Adjunct Lager",5.0,"12oz","bottle"],
+  [215,"Modelo Especial","Mexico","American Adjunct Lager",4.4,"16oz","bottle"],
+  [216,"Negra Modelo","Mexico","Vienna Lager",5.4,"12oz","bottle"],
+  [217,"Pacifico","Mexico","American Adjunct Lager",4.8,"12oz","bottle"],
+  [218,"Sol","Mexico","American Adjunct Lager",4.5,"12oz","bottle"],
+  [219,"Tecate","Mexico","American Adjunct Lager",4.5,"12oz","bottle"],
+  [220,"Bell's Light Hearted","Michigan","Session IPA",3.7,"12oz","bottle"],
+  [221,"Bell's Eclipse (Fall/Winter)","Michigan","Wheat Ale",4.8,"12oz","bottle"],
+  [222,"Bell's Two Hearted","Michigan","IPA",7.0,"12oz","bottle"],
+  [223,"Bell's Oberon (Spring/Summer)","Michigan","Wheat Ale",5.8,"12oz","bottle"],
+  [224,"New Holland Dragon's Milk","Michigan","Imperial Stout",10.0,"12oz","bottle"],
+  [225,"Amstel Light","Netherlands","Euro Pale Lager",3.5,"11.2oz","bottle"],
+  [226,"Grolsch","Netherlands","Euro Pale Lager",5.0,"15.2oz","bottle"],
+  [227,"Heineken","Netherlands","Euro Pale Lager",5.0,"11.2oz","bottle"],
+  [228,"Heineken 0.0","Netherlands","Lager",null,"11.2oz","bottle"],
+  [229,"Heineken Light","Netherlands","Euro Pale Lager",3.3,"11.2oz","bottle"],
+  [230,"Brooklyn Lager","New York","Vienna Lager",5.2,"12oz","bottle"],
+  [231,"Tona","Nicaragua","American Adjunct Lager",4.6,"12oz","bottle"],
+  [232,"Angry Orchard Crisp Apple","Ohio","Cider",5.0,"16oz","bottle"],
+  [233,"Angry Orchard Peach Mango","Ohio","Cider",5.5,"12oz","bottle"],
+  [234,"Prairie Bomb! (limited)","Oklahoma","Imperial Stout",13.0,"12oz","bottle"],
+  [235,"Prairie Vape Tricks","Oklahoma","Wild/Sour",5.9,"12oz","bottle"],
+  [236,"Deschutes Black Butte","Oregon","American Porter",5.2,"12oz","bottle"],
+  [237,"Deschutes Fresh Squeezed","Oregon","IPA",5.6,"12oz","bottle"],
+  [238,"Rogue Dead Guy","Oregon","Maibock",6.5,"12oz","bottle"],
+  [239,"Rogue Hazelnut Brown Nectar","Oregon","American Brown Ale",6.2,"12oz","bottle"],
+  [240,"Belhaven","Scotland","Scottish Ale",6.0,"16oz","bottle"],
+  [241,"SkullSplitter","Scotland","Scottish Ale",8.5,"11.2oz","bottle"],
+  [242,"Estrella Damm","Spain","Euro Pale Lager",5.2,"12oz","bottle"],
+  [243,"Estrella Daura","Spain","Lager",5.4,"12oz","bottle"],
+  [244,"Austin Cider (Rotating)","Texas","Cider",5.5,"12oz","bottle"],
+  [245,"Shiner Bock","Texas","Bock",4.4,"12oz","bottle"],
+  [246,"Uinta Lime Pilsner","Utah","Lager",4.2,"12oz","bottle"],
+  [247,"Woodchuck Amber","Vermont","Cider",5.0,"12oz","bottle"],
+  [248,"Woodchuck Pearsecco","Vermont","Cider",6.3,"12oz","bottle"],
+  [249,"Elysian Space Dust","Washington","Double IPA",8.2,"12oz","bottle"],
+  [250,"Leinenkugel Berryweiss","Wisconsin","Wheat Ale",4.2,"12oz","bottle"],
+  [251,"Leinenkugel Honeyweiss","Wisconsin","Wheat Ale",5.0,"12oz","bottle"],
+  [252,"Pabst Blue Ribbon","Wisconsin","American Adjunct Lager",4.5,"12oz","bottle"],
+  [253,"Stag","Wisconsin","American Adjunct Lager",4.5,"12oz","bottle"],
+];
+
+const DRINKS = RAW.map(([id, name, origin, style, abv, size, serving]) => {
+  const profile = profileFor(style);
+  return {
+    id, name, origin, style, abv, size, serving,
+    body: profile.body,
+    flavorTags: profile.tags,
+    allergens: allergensFor(id, style),
+    verified: false,
+    inStock: true,
+  };
+});
+
+const FLAVOR_MAP = {
+  "hoppy-bitter": ["hoppy","bitter"],
+  "malty-sweet": ["malty","sweet"],
+  "fruity-tart": ["fruity","sour"],
+  "crisp-light": ["crisp"],
+  "dark-roasty": ["roasty"],
+};
+const ABV_RANGE = { low: [0,5], mid: [5,8], high: [8,99] };
+
+// ============ STATE ============
+let quizAnswers = { flavor: new Set(), body: new Set(), abv: new Set(), serving: new Set(), dietary: new Set() };
+let similarDietary = new Set();
+let pickedDrink = null;
+
+// ============ TAB SWITCHING (ARIA tabs pattern) ============
+const tabs = document.querySelectorAll('[role="tab"]');
+const tabThumb = document.getElementById('tab-thumb');
+
+function moveTabThumb(tab) {
+  tabThumb.style.left = tab.offsetLeft + 'px';
+  tabThumb.style.width = tab.offsetWidth + 'px';
+}
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => {
+      t.setAttribute('aria-selected', 'false');
+      t.tabIndex = -1;
+    });
+    document.querySelectorAll('[role="tabpanel"]').forEach(p => { p.classList.remove('active'); p.hidden = true; });
+    tab.setAttribute('aria-selected', 'true');
+    tab.tabIndex = 0;
+    moveTabThumb(tab);
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    panel.classList.add('active');
+    panel.hidden = false;
+    document.getElementById('results').innerHTML = '';
+    currentView = null;
+  });
+});
+
+// Position the thumb immediately (script runs after the DOM is parsed since
+// it's at the end of body) with the transition suppressed so it doesn't
+// visibly slide/grow into place on first load — only on actual tab switches.
+tabThumb.style.transition = 'none';
+moveTabThumb(document.querySelector('[role="tab"][aria-selected="true"]'));
+tabThumb.offsetHeight; // force a reflow before re-enabling the transition
+tabThumb.style.transition = '';
+window.addEventListener('resize', () => moveTabThumb(document.querySelector('[role="tab"][aria-selected="true"]')));
+
+// ============ CHOICE GROUPS (mostly multi-select; serving is exclusive) ============
+document.querySelectorAll('[data-group]').forEach(group => {
+  const groupName = group.dataset.group;
+  const isSimilarDietary = groupName === 'dietary2';
+  const isExclusive = groupName === 'serving';
+  const set = isSimilarDietary ? similarDietary : quizAnswers[groupName];
+
+  if (isExclusive) {
+    group.querySelectorAll('[role="radio"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        group.querySelectorAll('[role="radio"]').forEach(b => b.setAttribute('aria-checked', 'false'));
+        btn.setAttribute('aria-checked', 'true');
+        set.clear();
+        set.add(btn.dataset.value);
+        runQuizSearch();
+      });
+    });
+    return;
+  }
+
+  group.querySelectorAll('[aria-pressed]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!pressed));
+      if (!pressed) set.add(btn.dataset.value); else set.delete(btn.dataset.value);
+      if (isSimilarDietary) { if (pickedDrink) runSimilarSearch(); }
+      else runQuizSearch();
+    });
+  });
+});
+
+// ============ DIETARY FILTER (hard filter) ============
+function passesDietary(drink, dietarySet) {
+  if (dietarySet.has('gluten') && drink.allergens.gluten) return false;
+  if (dietarySet.has('dairy') && drink.allergens.dairy) return false;
+  if (dietarySet.has('nuts') && drink.allergens.nuts) return false;
+  if (dietarySet.has('nonalcohol') && !(drink.abv === null || drink.abv === 0)) return false;
+  return true;
+}
+
+// ============ QUIZ SCORING ============
+function scoreForQuiz(drink) {
+  let score = 0;
+  quizAnswers.flavor.forEach(val => {
+    (FLAVOR_MAP[val] || []).forEach(t => { if (drink.flavorTags.includes(t)) score += 3; });
+  });
+  if (quizAnswers.body.size && quizAnswers.body.has(drink.body)) score += 2;
+  if (quizAnswers.abv.size && drink.abv != null) {
+    for (const val of quizAnswers.abv) {
+      const [lo, hi] = ABV_RANGE[val];
+      if (drink.abv >= lo && drink.abv < hi) { score += 2; break; }
+    }
+  }
+  return score;
+}
+
+// Draft/bottle is a hard filter now, not a scoring bonus — picking "Draft"
+// should never show a bottle just because it scored well on other criteria.
+function passesServing(drink) {
+  if (!quizAnswers.serving.size || quizAnswers.serving.has('either')) return true;
+  return quizAnswers.serving.has(drink.serving);
+}
+
+function whyForQuiz(drink) {
+  const reasons = [];
+  const matchedFlavorTags = new Set();
+  quizAnswers.flavor.forEach(val => {
+    (FLAVOR_MAP[val] || []).forEach(t => { if (drink.flavorTags.includes(t)) matchedFlavorTags.add(t); });
+  });
+  if (matchedFlavorTags.size) reasons.push(Array.from(matchedFlavorTags).join('/') + " notes");
+  if (quizAnswers.body.has(drink.body)) reasons.push(drink.body + "-bodied");
+  if (quizAnswers.abv.size && drink.abv != null) {
+    for (const val of quizAnswers.abv) {
+      const [lo, hi] = ABV_RANGE[val];
+      if (drink.abv >= lo && drink.abv < hi) { reasons.push("in your strength range"); break; }
+    }
+  }
+  return reasons.length ? "Matches " + reasons.join(", ") + "." : "Closest overall match on the menu.";
+}
+
+// "I don't mind" now lets every question be answered trivially, so we're
+// back to requiring all four — nobody should be forced to skip a question
+// just to move faster, they can just say they don't mind.
+function hasEnoughAnswers() {
+  return !!(quizAnswers.flavor.size && quizAnswers.body.size && quizAnswers.abv.size && quizAnswers.serving.size);
+}
+
+let searchTimeout = null;
+let droppedBelowThresholdAt = null;
+function showLoadingThen(callback) {
+  clearTimeout(searchTimeout);
+  document.getElementById('loading-overlay').hidden = false;
+  searchTimeout = setTimeout(() => {
+    document.getElementById('loading-overlay').hidden = true;
+    callback();
+  }, 1100);
+}
+
+function runQuizSearch() {
+  if (!hasEnoughAnswers()) {
+    clearTimeout(searchTimeout);
+    document.getElementById('loading-overlay').hidden = true;
+    const resultsEl = document.getElementById('results');
+    if (resultsEl.innerHTML.trim() !== '') {
+      // Mark the moment it dropped below the required-answers threshold, so
+      // a quick re-selection within the grace period doesn't trigger a
+      // fresh auto-scroll — only a genuinely new result does.
+      droppedBelowThresholdAt = Date.now();
+    }
+    resultsEl.innerHTML = '';
+    currentView = null;
+    return;
+  }
+  showLoadingThen(() => {
+    const candidates = DRINKS
+      .filter(d => d.inStock)
+      .filter(d => passesDietary(d, quizAnswers.dietary))
+      .filter(passesServing)
+      .map(d => {
+        const s = scoreForQuiz(d);
+        // Small random tiebreaker: many drinks share identical style-derived
+        // tags, so exact ties are common and used to always show the same
+        // six drinks for the same answers. This only ever reorders true
+        // ties — the perturbation is well under the smallest real scoring
+        // increment, so it can't flip a genuinely better match below a
+        // worse one.
+        return { drink: d, score: s > 0 ? s + Math.random() * 0.5 : 0 };
+      })
+      .sort((a,b) => b.score - a.score);
+
+    currentView = { all: candidates, heading: "Here's what we'd pour you", whyFn: whyForQuiz };
+    showView();
+  });
+}
+
+// ============ "I'VE HAD THIS" LIST ============
+// Saved in this browser only: no accounts, and nothing leaves the phone. If
+// storage is blocked the list still works for the current visit.
+const HAD_KEY = 'itap_had_it_v1';
+const hadIt = new Map(); // baseKey -> display name
+try {
+  JSON.parse(localStorage.getItem(HAD_KEY) || '[]').forEach(o => { if (o && o.k) hadIt.set(o.k, o.n || o.k); });
+} catch (e) {}
+function saveHadIt() {
+  try { localStorage.setItem(HAD_KEY, JSON.stringify([...hadIt].map(([k, n]) => ({ k, n })))); } catch (e) {}
+}
+let currentView = null; // the full ranked list behind what's on screen
+
+function isHad(drink) { return hadIt.has(baseKey(drink.name)); }
+
+function showView() {
+  if (!currentView) return;
+  const list = currentView.all.filter(c => !isHad(c.drink)).slice(0, 10);
+  renderResults(list, currentView.heading, currentView.whyFn);
+}
+
+// Re-render without the live region reading every card out again.
+function refreshQuietly() {
+  const res = document.getElementById('results');
+  res.setAttribute('aria-live', 'off');
+  showView();
+  setTimeout(() => res.setAttribute('aria-live', 'polite'), 150);
+}
+
+function announceHad(msg) { document.getElementById('had-status').textContent = msg; }
+
+function renderHadList() {
+  const list = document.getElementById('had-list');
+  document.getElementById('had-count').textContent = hadIt.size;
+  document.getElementById('had-details').hidden = hadIt.size === 0;
+  list.innerHTML = '';
+  hadIt.forEach((name, key) => {
+    const li = document.createElement('li');
+    const label = document.createElement('span');
+    label.textContent = name;
+    const undo = document.createElement('button');
+    undo.type = 'button';
+    undo.className = 'had-btn';
+    undo.textContent = 'Undo';
+    undo.setAttribute('aria-label', 'Remove ' + name + ' from your had list');
+    undo.addEventListener('click', () => {
+      hadIt.delete(key);
+      saveHadIt();
+      renderHadList();
+      refreshQuietly();
+      announceHad(name + ' can be recommended again.');
+    });
+    li.appendChild(label);
+    li.appendChild(undo);
+    list.appendChild(li);
+  });
+}
+
+document.getElementById('results').addEventListener('click', e => {
+  const btn = e.target.closest('.had-btn');
+  if (!btn) return;
+  const drink = DRINKS.find(d => d.id === Number(btn.dataset.id));
+  if (!drink) return;
+  hadIt.set(baseKey(drink.name), drink.name.replace(/\s*\(bottle\)\s*$/i, ''));
+  saveHadIt();
+  renderHadList();
+  refreshQuietly();
+  announceHad(drink.name + " marked as had. It won't be recommended again.");
+  const heading = document.querySelector('#results .results-heading');
+  if (heading) heading.focus({ preventScroll: true });
+});
+
+document.getElementById('had-clear').addEventListener('click', () => {
+  hadIt.clear();
+  saveHadIt();
+  renderHadList();
+  refreshQuietly();
+  announceHad('Your had list was cleared.');
+});
+
+renderHadList();
+
+// ============ SIMILAR-TO SEARCH ============
+const searchInput = document.getElementById('similar-search');
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim().toLowerCase();
+  const resultsEl = document.getElementById('similar-search-results');
+  resultsEl.innerHTML = '';
+  if (q.length < 1) return;
+  const matches = DRINKS.filter(d => d.name.toLowerCase().includes(q)).slice(0, 8);
+  matches.forEach(d => {
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'drink-pick';
+    row.setAttribute('role', 'option');
+    row.innerHTML = `<span class="dp-name">${d.name}</span><span class="dp-meta">${d.style} · ${d.abv != null ? d.abv + '%' : 'N/A'}</span>`;
+    row.addEventListener('click', () => pickDrink(d));
+    resultsEl.appendChild(row);
+  });
+});
+
+function pickDrink(d) {
+  pickedDrink = d;
+  searchInput.value = '';
+  document.getElementById('similar-search-results').innerHTML = '';
+  const holder = document.getElementById('similar-picked');
+  holder.innerHTML = `<div class="picked-banner"><span>You picked <strong>${d.name}</strong></span><button type="button" id="clear-pick" aria-label="Change selected drink">Change</button></div>`;
+  document.getElementById('clear-pick').addEventListener('click', () => {
+    pickedDrink = null;
+    clearTimeout(searchTimeout);
+    document.getElementById('loading-overlay').hidden = true;
+    holder.innerHTML = '';
+    document.getElementById('results').innerHTML = '';
+    currentView = null;
+    searchInput.focus();
+  });
+  runSimilarSearch();
+}
+
+// Normalizes a name so "Guinness" and "Guinness (bottle)" (or minor spacing
+// differences like "Hefeweissbier" vs "Hefe Weissbier") are recognized as the same drink.
+function baseKey(name) {
+  return name.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '');
+}
+
+function jaccard(a, b) {
+  const setA = new Set(a), setB = new Set(b);
+  const intersection = [...setA].filter(x => setB.has(x)).length;
+  const union = new Set([...setA, ...setB]).size;
+  return union === 0 ? 0 : intersection / union;
+}
+
+function scoreSimilarity(base, other) {
+  let score = 0;
+  if (base.style === other.style) score += 3;
+  score += jaccard(base.flavorTags, other.flavorTags) * 4;
+  if (base.body === other.body) score += 1;
+  if (base.abv != null && other.abv != null) {
+    const abvDiff = Math.abs(base.abv - other.abv);
+    score += Math.max(0, 2 - abvDiff / 3);
+  }
+  return score;
+}
+
+function runSimilarSearch() {
+  if (!pickedDrink) return;
+  showLoadingThen(() => {
+    if (!pickedDrink) return;
+    const pickedKey = baseKey(pickedDrink.name);
+    const candidates = DRINKS
+      .filter(d => d.id !== pickedDrink.id && d.inStock)
+      .filter(d => baseKey(d.name) !== pickedKey)
+      .filter(d => passesDietary(d, similarDietary))
+      .map(d => {
+        const s = scoreSimilarity(pickedDrink, d);
+        return { drink: d, score: s > 0 ? s + Math.random() * 0.01 : 0 };
+      })
+      .sort((a,b) => b.score - a.score);
+
+    const picked = pickedDrink;
+    currentView = {
+      all: candidates,
+      heading: `If you like ${picked.name}, try...`,
+      whyFn: (d) => {
+        const reasons = [];
+        if (d.style === picked.style) reasons.push("it's the same style, " + d.style.toLowerCase());
+        const shared = d.flavorTags.filter(t => picked.flavorTags.includes(t));
+        if (shared.length) reasons.push("shares " + shared.join("/") + " notes");
+        if (d.abv != null && picked.abv != null && Math.abs(d.abv - picked.abv) <= 1.5) reasons.push("similar strength");
+        return reasons.length ? "Because " + reasons.join(" and ") + "." : "Closest overall match on the menu.";
+      }
+    };
+    showView();
+  });
+}
+
+
+// ============ RENDER ============
+function renderResults(candidates, heading, whyFn) {
+  const el = document.getElementById('results');
+  const wasEmpty = el.innerHTML.trim() === '';
+  const real = candidates.filter(c => c.score > 0);
+
+  if (real.length === 0) {
+    const hiddenMatches = currentView ? currentView.all.filter(c => c.score > 0 && isHad(c.drink)).length : 0;
+    const emptyMsg = hiddenMatches > 0
+      ? "You've already had everything that matches. Loosen one of your picks, or undo some drinks in the list below."
+      : "Nothing on hand matches all of that right now — try loosening one of your picks, or ask a bartender, they know the cooler better than we do.";
+    el.innerHTML = `<h2 class="results-heading" tabindex="-1">${heading}</h2><div class="empty-state">${emptyMsg}</div>`;
+  } else {
+    let html = `<h2 class="results-heading" tabindex="-1">${heading}</h2>`;
+    real.forEach(({drink, score}) => {
+      html += `
+        <div class="card">
+          <div class="card-top">
+            <span class="card-name">${drink.name}</span>
+            <span class="card-abv">${drink.abv != null ? drink.abv + '%' : 'N/A'}</span>
+          </div>
+          <div class="card-meta">${drink.style} · ${drink.origin} · ${drink.serving === 'tap' ? 'draft' : 'bottle'}, ${drink.size}</div>
+          <div class="card-why">${whyFn(drink)}</div>
+          <div class="tag-row">${drink.flavorTags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          <div class="card-actions"><button type="button" class="had-btn" data-id="${drink.id}" aria-label="I've had ${drink.name}, don't recommend it again">I've had this</button></div>
+        </div>`;
+    });
+    el.innerHTML = html;
+  }
+
+  // Only auto-scroll on a genuinely fresh appearance. If results are already
+  // visible, don't scroll on an update. If results were just cleared because
+  // an answer dropped below the required threshold, give a 5-second grace
+  // period — a quick fix shouldn't yank the scroll position, but taking
+  // longer than that is treated as a fresh result worth scrolling to.
+  const withinGracePeriod = droppedBelowThresholdAt !== null && (Date.now() - droppedBelowThresholdAt) < 5000;
+  const shouldScroll = wasEmpty && !withinGracePeriod;
+  droppedBelowThresholdAt = null;
+
+  if (shouldScroll) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      el.scrollIntoView({ behavior: 'auto', block: 'start' });
+    } else {
+      smoothScrollTo(el, 1200);
+    }
+  }
+}
+
+// ============ AMBIENT GLOW ============
+// Each light picks its own random brightness, fade length, and a small sway,
+// then retargets partway through some of the time so the rhythm never settles
+// into a visible loop. Reduced-motion users get a calm, static glow instead.
+(function () {
+  const lights = document.querySelectorAll('.ambient .light');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    lights.forEach(el => { el.style.opacity = 0.7; });
+    return;
+  }
+  function place(el) {
+    const dx = (Math.random() * 10 - 5).toFixed(1);   // sway up to 5vw either way
+    const dy = (Math.random() * 6 - 3).toFixed(1);    // and up to 3vh up or down
+    el.style.transform = 'translate(calc(-50% + ' + dx + 'vw), ' + dy + 'vh)';
+  }
+  lights.forEach(el => {
+    function drift() {
+      const dur = 2000 + Math.random() * 4000;
+      el.style.transitionDuration = dur + 'ms';
+      el.style.opacity = (0.04 + Math.random() * 0.96).toFixed(2);
+      place(el);
+      setTimeout(drift, dur * (0.55 + Math.random() * 0.5));
+    }
+    el.style.opacity = (0.2 + Math.random() * 0.8).toFixed(2);
+    place(el);
+    setTimeout(drift, Math.random() * 1200);
+  });
+})();
+
+// Custom scroll with a controllable duration (native smooth-scroll speed can't be adjusted).
+function smoothScrollTo(target, duration) {
+  const startY = window.scrollY;
+  const targetY = target.getBoundingClientRect().top + window.scrollY - 16;
+  const distance = targetY - startY;
+  const startTime = performance.now();
+
+  function step(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+    window.scrollTo(0, startY + distance * eased);
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+</script>
+</body>
+</html>

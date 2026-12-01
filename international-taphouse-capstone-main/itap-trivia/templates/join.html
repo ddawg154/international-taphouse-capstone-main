@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block page_title %}Join · iTAP Trivia{% endblock %}
+{% block content %}
+<div class="cols">
+  <section>
+    <div class="plank header-plank">Grab a <span class="chalk-yellow">Seat</span></div>
+    <div class="plank big">
+      <h2 class="chalk-pink" style="font-family:var(--font-marker);font-size:30px">Name your team</h2>
+      <p class="muted" style="margin:4px 0 16px">Six rounds. One point per right answer. The next round unlocks once every team turns in their answers.</p>
+      <form method="post" autocomplete="off">
+        <label for="team_name">Team name</label>
+        <input id="team_name" name="team_name" type="text" maxlength="32" placeholder="e.g. Hoppy Thoughts" required autofocus>
+        <details class="mt">
+          <summary class="small muted">Rejoining on a new phone?</summary>
+          <div class="mt">
+            <label for="code">4-digit rejoin code (shown on your team's screen)</label>
+            <input id="code" name="code" type="text" inputmode="numeric" maxlength="4" placeholder="1234">
+          </div>
+        </details>
+        {% if error %}<p class="error">{{ error }}</p>{% endif %}
+        <div class="mt"><button class="btn yellow block" type="submit">Join the game</button></div>
+      </form>
+      <p class="watch-link small muted">Just here to watch? <a href="{{ url_for('watch') }}">Spectate without joining</a></p>
+      {% if status == 'lobby' %}
+        <p class="notice center mt">Game starts soon — get your team in!</p>
+      {% elif status == 'playing' %}
+        <p class="notice center mt">Game's already rolling — jump in now.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <aside>
+    <div class="plank header-plank"><span class="live-dot"></span>Standings</div>
+    <ul class="lb" id="lb"><li class="plank lb-empty">Loading…</li></ul>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/leaderboard.js') }}"></script>
+<script>
+  async function tick() {
+    try {
+      const s = await (await fetch('/api/state', {cache: 'no-store'})).json();
+      renderLeaderboard(document.getElementById('lb'), s.leaderboard, {});
+    } catch (e) {}
+  }
+  tick(); setInterval(tick, window.REFRESH_MS);
+</script>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block page_title %}Host Panel · iTAP Trivia{% endblock %}
+{% block head_right %}
+  <form method="post" action="{{ url_for('admin_logout') }}" class="row-gap" style="justify-content:flex-end">
+    <a class="btn sm cyan" href="{{ url_for('big_leaderboard') }}" target="_blank">Open big screen ↗</a>
+    <a class="btn sm" href="{{ url_for('watch') }}" target="_blank">Spectator view ↗</a>
+    <button class="btn sm" type="submit">Log out</button>
+  </form>
+{% endblock %}
+{% block content %}
+<div class="plank header-plank">Host <span class="amp">Panel</span></div>
+
+<div class="plank big">
+  <div class="row-gap admin-top" style="justify-content:space-between">
+    <div>
+      <div style="font-family:var(--font-marker);font-size:24px" id="status-line">…</div>
+      <div class="small muted" id="waiting-line"></div>
+    </div>
+    <div class="admin-controls">
+      <button class="btn green" id="btn-start">Start game</button>
+      <button class="btn yellow" id="btn-next" title="Unlock the next round even if some teams haven't submitted">Force next round</button>
+      <button class="btn sm" id="btn-back" title="Re-open the previous round">← Re-open previous round</button>
+      <button class="btn sm pink" id="btn-new" title="Clears all teams and scores, reloads questions.py">New game</button>
+    </div>
+  </div>
+  <div class="scribble"></div>
+  <div class="switch-row">
+    <label class="switch" for="toggle-questions">
+      <input type="checkbox" id="toggle-questions" role="switch" checked>
+      <span class="switch-track"><span class="switch-thumb"></span></span>
+      <span class="switch-text">
+        <span class="switch-title">Show questions on players' screens</span>
+        <span class="small muted" id="toggle-questions-hint">Players can read every question on their phone.</span>
+      </span>
+    </label>
+  </div>
+  <div class="scribble"></div>
+  <div class="small muted join-line">Teams join at <span class="chalk-cyan" style="font-family:var(--font-marker)">{{ join_url }}</span>
+    · Spectators watch at <span class="chalk-cyan" style="font-family:var(--font-marker)">{{ watch_url }}</span>
+    · Next round unlocks by itself once every team submits.</div>
+  <p class="error hidden" id="q-error"></p>
+</div>
+
+<div class="plank header-plank mt">Scores</div>
+<div class="plank big">
+  <div class="table-wrap" id="scores"></div>
+  <p class="small muted" style="margin:10px 0 0">Type a new total and press Enter (or Set) to change a team's score, or use +1 / −1.
+    Manual changes show in the “Adj” column. Click any answer below to flip it right ↔ wrong.</p>
+</div>
+
+<div class="plank header-plank mt">Answers</div>
+<div class="plank big">
+  <div class="tabs" id="round-tabs"></div>
+  <div class="table-wrap" id="answers"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

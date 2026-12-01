@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block page_title %}Leaderboard · iTAP Trivia{% endblock %}
+{% block body_class %}tv{% endblock %}
+{% block head_right %}<span class="live-dot"></span>Live · updates every {{ (refresh_ms / 1000)|int }}s{% endblock %}
+{% block content %}
+<div class="tv-status">
+  <div class="plank header-plank flat" id="round-title" style="margin:0">Leaderboard</div>
+  <div class="plank flat" id="round-status" style="margin:0">…</div>
+</div>
+<div class="tv-grid">
+  <section>
+    <div class="lb-headrow" id="lb-head"></div>
+    <ul class="lb" id="lb"></ul>
+  </section>
+  <aside>
+    <div class="plank big join-card flat">
+      <div style="font-family:var(--font-head);font-weight:700;font-size:26px">Join the game</div>
+      <div id="qr"></div>
+      <div class="join-url">{{ join_url }}</div>
+      <p class="small muted" style="margin:8px 0 0">Scan or type it in on your phone — same Wi-Fi as the bar.</p>
+      <p class="small muted" style="margin:8px 0 0">Just watching? Add <span class="chalk-cyan" style="font-family:var(--font-marker)">watch</span> to the end of the link.</p>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="{{ url_for('static', filename='js/leaderboard.js') }}"></script>
+<script>
+  try { new QRCode(document.getElementById('qr'), {text: {{ join_url|tojson }}, width: 200, height: 200}); }
+  catch (e) { document.getElementById('qr').style.display = 'none'; }
+
+  async function tick() {
+    try {
+      const s = await (await fetch('/api/state', {cache: 'no-store'})).json();
+      const n = s.total_rounds;
+      document.documentElement.style.setProperty('--rounds', n);
+      document.getElementById('lb-head').innerHTML =
+        '<span>#</span><span>Team</span>' +
+        Array.from({length: n}, (_, i) => `<span class="rh">R${i + 1}</span>`).join('') + '<span>Total</span>';
+
+      let title = 'Leaderboard', status = '';
+      if (s.status === 'lobby') {
+        title = 'Trivia starts soon';
+        status = `<span class="chalk-cyan">${s.team_count}</span> team${s.team_count === 1 ? '' : 's'} checked in`;
+      } else if (s.status === 'playing') {
+        title = `Round ${s.current_round + 1} of ${n}: <span class="amp">${esc(s.round_names[s.current_round])}</span>`;
+        status = s.waiting_on.length
+          ? `Waiting on <span class="chalk-pink" style="font-family:var(--font-marker)">${s.waiting_on.length}</span> team${s.waiting_on.length === 1 ? '' : 's'}: <span class="muted">${s.waiting_on.map(esc).join(', ')}</span>`
+          : 'Everyone is in!';
+      } else {
+        title = 'Final <span class="amp">Standings</span>';
+        status = s.leaderboard.length ? `🏆 <span class="chalk-yellow" style="font-family:var(--font-marker)">${esc(s.leaderboard[0].name)}</span> takes it!` : '';
+      }
+      document.getElementById('round-title').innerHTML = title;
+      document.getElementById('round-status').innerHTML = status || '&nbsp;';
+      renderLeaderboard(document.getElementById('lb'), s.leaderboard, {tv: true});
+    } catch (e) {}
+  }
+  tick(); setInterval(tick, window.REFRESH_MS);
+</script>
+{% endblock %}

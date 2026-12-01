@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121413">
+  <title>{% block page_title %}iTAP Trivia{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=Patrick+Hand&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/chalk.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <header class="site-head">
+    <a class="brand" href="{{ url_for('join') }}">
+      {% if logo %}
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="iTAP">
+      {% else %}
+        <span class="wordmark"><span class="i">i</span>TAP</span>
+      {% endif %}
+      <span class="brand-sub">
+        <span class="trivia">{{ title }}</span>
+        <span class="tag">craft beer | cocktails | wine | bourbon</span>
+      </span>
+    </a>
+    <div class="head-right">{% block head_right %}{{ location }}{% endblock %}</div>
+  </header>
+
+  <main class="board"><div class="steel">
+    {% block content %}{% endblock %}
+  </div></main>
+
+  <footer class="foot">International Tap House · {{ location }}</footer>
+  <div class="toast" id="toast"></div>
+  <script>
+    window.REFRESH_MS = {{ refresh_ms }};
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    const CHALKS = ['chalk-pink','chalk-yellow','chalk-cyan','chalk-green','chalk-orange','chalk-purple',''];
+    function chalkFor(name) {
+      let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+      return CHALKS[h % CHALKS.length];
+    }
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

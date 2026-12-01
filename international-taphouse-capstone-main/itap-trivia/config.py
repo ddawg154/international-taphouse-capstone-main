@@ -1,0 +1,22 @@
+ADMIN_PASSWORD = "itap-admin"
+
+SECRET_KEY = "change-me-to-something-long-and-random-8f3a9c"
+
+HOST = "0.0.0.0"
+PORT = 5050
+
+REFRESH_SECONDS = 3
+
+TYPO_TOLERANCE = 3
+
+SHORT_ANSWER_PROTECTION = True
+
+SHOW_SCORES_DURING_ROUND = True
+
+REVEAL_ANSWERS_AFTER_ROUND = True
+
+SHOW_QUESTIONS = True
+
+LOCATION_NAME = "Columbia, MO"
+
+STATE_FILE = "game_state.json"

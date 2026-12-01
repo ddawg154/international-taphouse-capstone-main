@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block page_title %}{{ team_name }} · iTAP Trivia{% endblock %}
+{% block head_right %}
+  <div>Team <strong>{{ team_name }}</strong></div>
+  <div class="small">Rejoin code: <span class="chalk-yellow" style="font-family:var(--font-marker)">{{ code }}</span></div>
+{% endblock %}
+{% block content %}
+<div class="taps" id="taps"></div>
+<div class="cols">
+  <section>
+    <div id="stage"><div class="plank big center muted">Loading…</div></div>
+    <div id="results" class="mt"></div>
+  </section>
+  <aside>
+    <div class="plank header-plank"><span class="live-dot"></span>Leaderboard</div>
+    <ul class="lb" id="lb"></ul>
+    <form method="post" action="{{ url_for('leave') }}" class="center mt">
+      <button class="btn sm" type="submit" onclick="return confirm('Leave this device? You can rejoin with your team name and code {{ code }}.')">Switch team / device</button>
+    </form>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/leaderboard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/play.js') }}"></script>
+{% endblock %}

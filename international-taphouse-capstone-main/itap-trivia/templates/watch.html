@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block page_title %}Watch · iTAP Trivia{% endblock %}
+{% block head_right %}
+  <div><span class="live-dot"></span><strong>Spectating</strong></div>
+  <div class="small"><a href="{{ url_for('join') }}">Want to play? Join a team</a></div>
+{% endblock %}
+{% block content %}
+<div class="taps" id="taps"></div>
+<div class="cols">
+  <section>
+    <div id="stage"><div class="plank big center muted">Loading…</div></div>
+    <div id="past" class="mt"></div>
+  </section>
+  <aside>
+    <div class="plank header-plank"><span class="live-dot"></span>Leaderboard</div>
+    <ul class="lb" id="lb"></ul>
+    <div class="plank big center mt">
+      <p class="small muted" style="margin:0 0 10px">You're watching only — you can't answer or change anything from here.</p>
+      <a class="btn sm yellow" href="{{ url_for('join') }}">Join as a team</a>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/leaderboard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/watch.js') }}"></script>
+{% endblock %}

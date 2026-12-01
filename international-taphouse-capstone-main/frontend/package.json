@@ -1,0 +1,21 @@
+{
+  "name": "itap-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The iTap Columbia website: home page, menu, event booking, trivia, drink finder, and the staff portal",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node build.mjs --watch",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  }
+}
