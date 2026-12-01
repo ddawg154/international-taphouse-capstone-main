@@ -2,3 +2,6 @@
   base = "international-taphouse-capstone-main/frontend"
   command = "npm ci --include=dev && npm run build"
   publish = "dist"
+
+[build.environment]
+  TRIVIA_URL = "https://itap-trivia.onrender.com"
