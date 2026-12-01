@@ -1,9 +1,11 @@
-ADMIN_PASSWORD = "itap-admin"
+import os
 
-SECRET_KEY = "change-me-to-something-long-and-random-8f3a9c"
+ADMIN_PASSWORD = os.environ["ADMIN_PASSWORD"]
+
+SECRET_KEY = os.environ["SECRET_KEY"]
 
 HOST = "0.0.0.0"
-PORT = 5050
+PORT = int(os.environ.get("PORT", 5050))
 
 REFRESH_SECONDS = 3
 
