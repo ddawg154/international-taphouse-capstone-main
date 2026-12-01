@@ -3,5 +3,13 @@
   command = "npm ci --include=dev && npm run build"
   publish = "dist"
 
-[build.environment]
-  TRIVIA_URL = "https://itap-trivia.onrender.com"
+[[redirects]]
+  from = "/api/*"
+  to = "https://itap-backend-cw1n.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
